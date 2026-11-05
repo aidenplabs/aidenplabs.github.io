@@ -1,69 +1,26 @@
-# Aiden Park Portfolio | Cloud, DevOps, Security
+# Geonwoo Aiden Park Software Engineering Portfolio
 
-This repository contains my personal portfolio website.
+Personal portfolio for Summer 2027 software engineering co-op and internship applications.
 
-It is not just a simple profile page.
-I use this site as a public portfolio, roadmap, and project hub for the work I am building toward Cloud Engineer, DevOps, SRE, and long-term Cloud Security roles.
+## Selected work
 
-## What this site is for
+- **TryMyDays:** Solo founder and developer of an iOS social app in beta testing. Product requirements, mobile/backend development, release testing, and beta promotion. Source is private; the site links to the product and an engineering write-up.
+- **Social Gaming Platform:** SFU CMPT 373 C++ team project. Game-definition loading, validation, loader/engine interfaces, and tests. School repository is private.
+- **Preflight Guard:** Public TypeScript CLI and GitHub Action for narrow pre-deployment risk checks on supported Next.js + Supabase/Vercel stacks.
+- **Reaction Rush:** Original Python TCP multiplayer game co-developed with Amraj Koonar. My documented contributions include disconnect locking and cross-platform Tkinter layout fixes. Later v2 work is not presented as my individual work.
 
-This site shows:
+## Site structure
 
-- who I am and what roles I am targeting
-- what I am currently building
-- the main infrastructure and security project tracks I am working through
-- my execution roadmap by phase
-- study notes and writeups connected to GitHub
-- progress updates as the build continues
+One accessible page with Projects, Engineering, Writing, and About sections. The existing visual design and portrait are retained. No build tooling or runtime dependencies are required.
 
-The goal is to make my learning path and project work easy to understand from one place.
+## Content rules
 
-## Current focus
+Describe implemented work separately from interests. Identify team projects and private-source projects clearly. Keep measurement conditions with performance numbers. Preserve links to source repositories and original authors.
 
-Right now, my focus is:
+## Links
 
-- Linux hardening
-- SSH and UFW baseline security
-- Docker basics
-- Bash and Python for operations
-- documentation-first project building
-
-My longer-term direction is Cloud Security, but I am building from infrastructure and operations first.
-
-## Main project tracks
-
-### 1. Linux Ops Hardening Lab
-Linux hardening project with SSH lockdown, UFW, log inspection, permission checks, and Bash automation.
-
-### 2. Wazuh Detection & Observability Lab
-SIEM and detection-focused lab with alert triage, detection scenarios, and incident notes.
-
-### 3. AWS Secure Three-Tier Architecture
-AWS infrastructure project with Terraform, IAM least privilege, CloudWatch, CI/CD, and deployment documentation.
-
-## Site sections
-
-- **Home**: quick introduction, current focus, and featured project summary
-- **Projects**: main and supporting repositories
-- **Roadmap**: phased execution plan and certification track
-- **Study Hub**: notes, writeups, and DS&A progress
-- **About**: background, coursework, and contact info
-
-## Update style
-
-This site is updated as the build progresses.
-
-I use it to reflect:
-- current phase
-- active projects
-- roadmap progress
-- new notes and writeups
-- portfolio-relevant milestones
-
-## Tech stack
-
-- HTML
-- CSS
-- Vanilla JavaScript
-- GitHub Pages
-
+- [Portfolio](https://aidenplabs.github.io)
+- [TryMyDays](https://trymydays.com)
+- [TMD engineering write-up](https://medium.com/@rjsdn9911/a-2-second-video-delay-taught-me-why-system-design-matters-ed3d1a2236ad)
+- [Reaction Rush](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush)
+- [LinkedIn](https://www.linkedin.com/in/geonwoo-park-61287728b/)
