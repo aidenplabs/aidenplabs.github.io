@@ -18,8 +18,21 @@ Open `index.html` in a browser. For local audio playback, serve the folder with 
 
 ## Credits
 
-The portrait is from my original site. The campus art and avatars come from [Still on Campus](https://still-on-campus.pages.dev/), with map data from the [City of Burnaby](https://data.burnaby.ca/pages/open-government-licence) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The mobile screens and mascot are from [TryMyDays](https://trymydays.com/). Newsreader, DM Sans, and Caveat are distributed under the SIL Open Font License. License notices are embedded in the HTML.
+The portrait is from my original site. The campus art and avatars come from [Still on Campus](https://still-on-campus.pages.dev/), with map data from the [City of Burnaby](https://data.burnaby.ca/pages/open-government-licence) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [TryMyDays](https://trymydays.com/) walkthrough shows the home feed, a preview of a day at UBC and the steps to follow. [See more on TikTok](https://www.tiktok.com/@trymydays). Newsreader, DM Sans, and Caveat are distributed under the SIL Open Font License. License notices are embedded in the HTML.
+
+## Interactive scenes
+
+Send a train across the water just above Writing. In the palace below, click the king, his robot or the moon. The scenes respect reduced motion preferences.
 
 ## Optional music
 
-Music starts only after a visitor turns it on. The player requests the selected track from this repository. The source recordings [Coffee Steam Beat](https://wsos.app/music/coffee-steam-beat) and [Brushes at Dusk](https://wsos.app/music/brushes-at-dusk) were dedicated to the public domain by WebSpread OS under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each track file contains an MP3 data URL and the source details from the [WSOS catalog](https://wsos.app/media/music/LICENSES.json).
+Turn on music to reveal the volume slider. The six recordings play in order and start over after the last one. The site only requests audio after you opt in.
+
+- [Trumpet Over Turntables](https://wsos.app/music/trumpet-over-turntables)
+- [Sunset Terrace Sax](https://wsos.app/music/sunset-terrace-sax)
+- [Coffee Steam Beat](https://wsos.app/music/coffee-steam-beat)
+- [Boombox Weather](https://wsos.app/music/boombox-weather)
+- [Brushes at Dusk](https://wsos.app/music/brushes-at-dusk)
+- [Jingle Bells (Electro Swing)](https://wsos.app/music/jingle-bells-electro-swing)
+
+WebSpread OS dedicated these recordings and its arrangements to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The underlying composition of Jingle Bells is in the public domain. Each track file includes the MP3 data URL and source details from the [WSOS catalog](https://wsos.app/media/music/LICENSES.json).
