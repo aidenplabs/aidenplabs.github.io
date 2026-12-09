@@ -22,7 +22,7 @@ The portrait is from my original site. The campus art and avatars come from [Sti
 
 ## Interactive scenes
 
-Try dropping ice into my Americano with a mini drone above Writing. Below it, help a shivering worker code his way to the throne and throw a palace party. The scenes respect reduced motion preferences.
+In Cold Brew Express, use the arrow keys or drag to fly through a changing café. Collect ice, dodge pipes and pick up shields. Press Space to pause. Below it, help a shivering worker code his way to the throne and throw a palace party. Press Fireworks at the finale to light up the sky. The scenes respect reduced motion preferences.
 
 ## Optional music
 
