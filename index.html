@@ -1399,7 +1399,7 @@ let hero=null,path=[],time=0,scene;
 const ages=[17,18,26,31,38,60];
 function story(){
  const [photos,bake,own,away,single]=path;
- if(hero===null)return ['One More Lifetime','What if you could grow up all over again? Pick a character, then make six choices. All 64 lives end happily.','Play as a man','Play as a woman'];
+ if(hero===null)return ['One More Lifetime','What if you could grow up all over again? Pick a character, then make six choices.','Play as a man','Play as a woman'];
  switch(path.length){
  case 0:return ['One last evening before exams','Your friends are catching the train to the beach. You’ve also been looking forward to a quiet evening finishing a school project on the streets around your station.','Stay and sketch the streets','Go take photos with friends'];
  case 1:return ['Two offers on the same morning',(photos?'Your beach photos now hang in the station café.':'The station café has your street sketches on display.')+' You’ve been accepted to study urban planning. The baker downstairs has also offered to teach you everything she knows.','Go to university','Apprentice at the bakery'];
