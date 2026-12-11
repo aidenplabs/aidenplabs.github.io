@@ -9,8 +9,8 @@ I study Software Systems at Simon Fraser University and am looking for a Summer 
 - [Still on Campus](https://aidenplabs.github.io/#campus) explores room-scoped updates, SQLite version checks, and what I learned from the first week of players.
 - [TryMyDays](https://aidenplabs.github.io/#trymydays) covers iOS playback, PostgreSQL query performance, and upload recovery.
 - [Preflight Guard](https://github.com/aidenplabs/preflight-guard) is my TypeScript scanner and [GitHub Action](https://github.com/aidenplabs/preflight-guard-action).
-- [Social Gaming Platform](https://aidenplabs.github.io/#engine) describes my C++ loader in a team project. The course repository is private.
-- [Reaction Rush](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush) was originally built with Amraj Koonar. The site links to [my disconnect fix](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush/commit/5f3a65e0ac5e0bd93eea31bc46ca007b1cf2f0ef). The small reaction test on the page is a separate browser recreation of the timing mechanic.
+- [Social Gaming Platform](https://aidenplabs.github.io/#engine) describes my C++ loader in a team project.
+- [Reaction Rush](https://aidenplabs.github.io/#rush) was built with Amraj Koonar. I wrote about fixing a server deadlock after a player disconnects. The reaction test on the page is a separate browser recreation of the timing mechanic.
 
 ## Running the site
 
@@ -22,11 +22,13 @@ The portrait is from my original site. The campus art and avatars come from [Sti
 
 ## Interactive scenes
 
-In Cold Brew Express, use the arrow keys or drag to fly through a changing café. Collect ice, dodge pipes and pick up shields. Press Space to pause. Below it, help a shivering worker code his way to the throne and throw a palace party. Press Fireworks at the finale to light up the sky. The scenes respect reduced motion preferences.
+In Cold Brew Express, use the arrow keys or drag to fly through a changing café. Collect ice, dodge pipes and pick up shields. Press Space to pause. Speed keeps climbing as you travel, and one in ten gates carries a shield.
 
-## Optional music
+[One More Lifetime](https://aidenplabs.github.io/#life) is a short story at a coastal train station. Pick a character and make six decisions. Each of the 64 routes has its own happy ending and original closing thought. The browser remembers which endings you found on this device. Both scenes respect reduced motion preferences.
 
-Turn on music to reveal the volume slider. The five recordings play in order and start over after the last one. The site only requests audio after you opt in.
+## Music
+
+Music starts at 10% when the browser allows it, sometimes after the first interaction. Use the header to adjust or turn off playback. The five recordings loop in order.
 
 - [Trumpet Over Turntables](https://wsos.app/music/trumpet-over-turntables)
 - [Sunset Terrace Sax](https://wsos.app/music/sunset-terrace-sax)
