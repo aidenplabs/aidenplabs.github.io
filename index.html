@@ -394,8 +394,23 @@ footer .actions{margin:0}
 #life[data-final] .lifePanel{text-align:center}
 #about .about{align-items:start}
 #about .read{line-height:1.65;text-align:left}
-#my-story h3{line-height:1.18}
-#my-story p{margin-bottom:16px}
+#restOfStory{scroll-margin-top:13vh;outline:none}
+#about .about p{line-height:1.56}
+#about .about>div:first-child p{margin:0 0 1em}
+#about .about>div:first-child h3{margin:0 0 20px;line-height:1.1;text-wrap:balance}
+#readBio{font:700 16px DM,sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+.night #readBio{color:#b5d7de}
+@media(min-width:900px){#about .about{grid-template-columns:56fr 44fr;gap:6%}#about aside{position:sticky;top:42px}}
+#life .world{position:relative}
+#timeline{margin:20px auto 0;max-width:340px;text-align:left;color:#fbe7ce}
+#timeline summary{cursor:pointer;text-align:center;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#timeline ol{padding:0;list-style:none}
+#timeline li{display:flex;gap:16px;align-items:baseline;margin:6px 0;font-size:15px}
+#timeline li span{color:#b8e9df;font:600 13px var(--mono)}
+#memory{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 clamp(11px,1.2vw,16px) var(--mono);color:#fff1d8;background:#201930e8;padding:4px 10px;border-radius:3px}
+#life-title:focus{outline:none}
+#lifeText{max-width:640px}
+@media(max-width:620px){#memory{bottom:1%}}
 @media(max-width:620px){
  #life .world{width:740px}
  .lifePanel{padding:14px 0 12px}
@@ -775,19 +790,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a class="article" href="https://medium.com/@rjsdn9911/cybersecurity-mindset-with-meetup-061b1135bcde"><canvas width="66" height="74" aria-hidden="true"></canvas><div><small>Security</small><h3>My first solo Hack The Box solve</h3><p>How an SFU meetup changed the way I approach a problem.</p></div></a>
 </div></section>
 <section id="life" class="panorama" aria-labelledby="life-title">
-<div class="world"><canvas id="station" width="540" height="138" aria-hidden="true"></canvas></div>
+<div class="world"><canvas id="station" width="540" height="138" aria-hidden="true"></canvas><span id="memory" hidden></span></div>
 <div class="lifePanel">
 <div class="lifeTop"><span id="lifeStage"></span><button id="backLife" hidden>← Back</button></div>
 <div aria-live="polite" aria-atomic="true"><h2 id="life-title"></h2><p id="lifeText"></p><p id="keepsake" hidden></p></div>
 <div id="lifeChoices"><button></button><button></button></div>
-<div class="lifeMeta"><span id="collected"></span><button id="restartLife" hidden>Start over</button></div>
+<details id="timeline" hidden><summary>Look back at my choices</summary><ol></ol></details><div class="lifeMeta"><span id="collected"></span><button id="restartLife" hidden>Start over</button></div>
 </div></section>
 <section id="about"><div class="wrap"><div class="heading"><h2>About me</h2></div>
 <div class="about"><div><div class="army" aria-hidden="true"><svg aria-hidden="true" class="sprite soldier" viewBox="0 0 23 22" shape-rendering="crispEdges"><path fill="#202f3b" d="M7 0h8v1h-8zM5 1h2v1h-2zM15 1h2v1h-2zM4 2h1v1h-1zM17 2h1v1h-1zM3 3h1v1h-1zM18 3h1v1h-1zM3 4h1v1h-1zM18 4h1v1h-1zM2 5h2v1h-2zM18 5h2v1h-2zM2 6h1v1h-1zM19 6h1v1h-1zM2 7h18v1h-18zM3 8h2v1h-2zM17 8h2v1h-2zM3 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM17 9h2v1h-2zM3 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM18 10h1v1h-1zM3 11h2v1h-2zM9 11h2v1h-2zM17 11h2v1h-2zM4 12h2v1h-2zM16 12h2v1h-2zM6 13h3v1h-3zM13 13h3v1h-3zM4 14h2v1h-2zM9 14h4v1h-4zM17 14h2v1h-2zM3 15h1v1h-1zM18 15h1v1h-1zM3 16h1v1h-1zM7 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM4 18h3v1h-3zM15 18h3v1h-3zM6 19h1v1h-1zM10 19h2v1h-2zM15 19h1v1h-1zM5 20h2v1h-2zM9 20h4v1h-4zM15 20h2v1h-2zM5 21h5v1h-5zM12 21h5v1h-5z"/><path fill="#9fb569" d="M7 1h5v1h-5zM5 2h4v1h-4zM4 3h1v1h-1zM12 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM9 5h3v1h-3zM5 15h1v1h-1zM9 15h1v1h-1zM13 15h2v1h-2zM9 16h1v1h-1zM12 16h1v1h-1zM12 17h1v1h-1z"/><path fill="#648557" d="M12 1h3v1h-3zM9 2h5v1h-5zM15 2h1v1h-1zM5 3h4v1h-4zM14 3h3v1h-3zM4 4h2v1h-2zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM4 5h5v1h-5zM12 5h5v1h-5zM6 14h2v1h-2zM14 14h3v1h-3zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM4 16h3v1h-3zM10 16h2v1h-2zM15 16h3v1h-3zM6 17h1v1h-1zM9 17h3v1h-3zM15 17h1v1h-1zM7 18h2v1h-2zM13 18h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM7 20h2v1h-2zM13 20h2v1h-2z"/><path fill="#314e43" d="M14 2h1v1h-1zM16 2h1v1h-1zM9 3h3v1h-3zM17 3h1v1h-1zM6 4h2v1h-2zM16 4h2v1h-2zM17 5h1v1h-1zM3 6h16v1h-16zM8 14h1v1h-1zM13 14h1v1h-1zM7 15h1v1h-1zM10 15h2v1h-2zM16 15h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM9 18h4v1h-4zM8 19h1v1h-1zM13 19h1v1h-1z"/><path fill="#edaf77" d="M5 8h12v1h-12zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM4 10h3v1h-3zM8 10h5v1h-5zM14 10h4v1h-4zM7 11h2v1h-2zM11 11h2v1h-2zM15 11h2v1h-2zM6 12h10v1h-10zM9 13h4v1h-4zM4 17h2v1h-2zM16 17h2v1h-2z"/><path fill="#fff7e3" d="M5 9h2v1h-2zM9 9h3v1h-3zM14 9h1v1h-1z"/><path fill="#dc8f95" d="M5 11h2v1h-2zM13 11h2v1h-2z"/></svg><span></span><svg aria-hidden="true" class="sprite network" viewBox="0 0 21 18" shape-rendering="crispEdges"><path fill="#202f3b" d="M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM7 3h2v1h-2zM7 4h2v1h-2zM4 5h8v1h-8zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h8v1h-8zM7 9h2v1h-2zM2 10h15v1h-15zM2 11h1v1h-1zM16 11h1v1h-1zM0 12h6v1h-6zM13 12h6v1h-6zM0 13h1v1h-1zM5 13h1v1h-1zM13 13h1v1h-1zM18 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM13 14h1v1h-1zM18 14h1v1h-1zM0 15h6v1h-6zM13 15h6v1h-6zM2 16h2v1h-2zM15 16h2v1h-2zM1 17h1v1h-1zM4 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1z"/><path fill="#76abbe" d="M7 1h2v1h-2zM1 13h4v1h-4zM14 13h4v1h-4z"/><path fill="#b9e1d8" d="M7 2h2v1h-2zM1 14h4v1h-4zM14 14h4v1h-4z"/><path fill="#fff7e3" d="M5 6h6v1h-6zM5 7h1v1h-1zM10 7h1v1h-1z"/><path fill="#648557" d="M6 7h1v1h-1zM9 7h1v1h-1z"/><path fill="#9fb569" d="M7 7h2v1h-2z"/><path fill="#a2b2ae" d="M2 17h2v1h-2zM15 17h2v1h-2z"/></svg></div><h3>How I ended up studying computer science</h3>
-<p>As a kid, I’d watch a queue of cars get through one green light only to stop at the next. I wanted to know what would happen if we changed the timing. That curiosity led me to study urban engineering in Korea.</p>
-<p>Later, as a <strong>Telecommunications Network Specialist</strong> in the Republic of Korea Army, I was asking a familiar question about a different kind of traffic. If a call couldn’t get through, where had it stopped?</p>
-<p>Today I study <strong>Software Systems at SFU</strong>. These days, I’m curious about what makes it easier for two strangers to start talking. I get to try out my ideas with other students on a virtual campus I built.</p>
-<button class="read" data-open="my-story">From Korea to SFU and what I build now</button></div>
+<p>As a kid, I loved figuring out why everyday things worked the way they did. If traffic backed up in the same spot every afternoon, I’d wonder where everyone was coming from, where they were going and what would happen if we changed the timing of the lights.</p>
+<p>That curiosity led me to study <strong>urban engineering in Korea</strong>. What I liked most was how the pieces fit together. Moving a bus stop might speed up a route, but how far would people have to walk to make their next connection? I wanted to understand the whole system well enough to know what to change.</p>
+<p>I expected to go back to studying cities after my military service. What changed my mind was my assignment as a <strong>Telecommunications Network Specialist</strong> in the Republic of Korea Army. I found myself just as curious about how data moved through our wired network as I’d been about how people moved through a city.</p>
+<div id="restOfStory" hidden>
+<p>Every time our unit moved, we had to reconnect equipment to network switches, check IP connectivity and bring the phone lines back online. When something didn’t come back online, part of my job was to find the fault.</p>
+<p>If one device couldn’t connect, I’d trace its cable through the patch panel to the switch port. If several devices went offline together, I’d look for what they had in common. Sometimes the most useful clue was which devices still worked.</p>
+<p>Once everything was back online, I’d often have more questions than when I started. I could point to the cable that connected two devices, but how did the data know where to go? I started reading about how networks move packets, then about what the computers at either end do with them.</p>
+<p>That’s how I found my way to computer science. The idea that sold me on software was how quickly I could go from noticing a problem to trying my own solution. I could actually put it in someone’s hands, watch what happened and change it again.</p>
+<p>While I was looking at schools, I talked to a fellow network specialist in my unit who was studying at the University of British Columbia (UBC). He recommended Canada and told me about the opportunities to study and work here. After a lot of thought, I left my program in Korea.</p>
+<p>My choice came down to UBC and <strong>Simon Fraser University</strong>. At the time, I’d heard that SFU had a higher proportion of domestic students than UBC. I wanted to get to know people who’d grown up here and learn what life in Canada was like through the friends I made. That tipped the balance for me.</p>
+<p>When I came to SFU to study <strong>Software Systems</strong>, I figured making friends might take a while because I was new here. What I didn’t expect was to hear people who’d lived in Vancouver for years say they found it hard, too.</p>
+<p>That got me thinking about my own friendships. I can barely remember how most of those first conversations started. I can usually remember what we were doing together.</p>
+<p>That’s the idea behind the two apps I’m building. On <a href="#trymydays">TryMyDays</a>, you can watch someone’s day, try their routine and share your own version. With <a href="#campus">Still on Campus</a>, I wanted to see if a shared activity could help two people who’d never met. It’s a lot easier to ask “Want to play a round?” than to come up with something clever to say to a stranger.</p>
+<p>I quickly learned that getting two strangers to talk takes more than putting their avatars on the same map. I’ve been listening to players and trying out different ways to give them a reason to interact.</p>
+<p>Some students told me they met alumni in the game and stayed in touch on LinkedIn. I’d spent so much time thinking about how to get a conversation started. It felt pretty special to hear that a few of those conversations were still going after people logged off.</p>
+<p>My own conversations with players are the part of development I want more time for. That’s why I’m excited about AI. It helps me get from an idea to a working version faster, so I can show it to someone while the problem is still fresh in their mind. I still love figuring out why something happens. Now I can try a change, go back to the person who raised the problem and ask, “Did that help?”</p>
+</div>
+<button type="button" id="readBio" aria-controls="restOfStory" aria-expanded="false">Read more ↓</button></div>
 <aside><h3>Off the clock</h3>
 <div class="hobby"><svg aria-hidden="true" class="sprite bot" viewBox="0 0 20 18" shape-rendering="crispEdges"><path fill="#202f3b" d="M8 0h2v1h-2zM7 1h1v1h-1zM10 1h1v1h-1zM8 2h2v1h-2zM8 3h2v1h-2zM3 4h12v1h-12zM2 5h1v1h-1zM15 5h1v1h-1zM2 6h1v1h-1zM15 6h1v1h-1zM0 7h3v1h-3zM4 7h10v1h-10zM16 7h3v1h-3zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM7 8h4v1h-4zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h4v1h-4zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM0 10h3v1h-3zM4 10h10v1h-10zM15 10h3v1h-3zM2 11h1v1h-1zM15 11h1v1h-1zM2 12h1v1h-1zM15 12h1v1h-1zM3 13h12v1h-12zM6 14h1v1h-1zM11 14h1v1h-1zM4 15h2v1h-2zM12 15h2v1h-2zM3 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM3 17h12v1h-12z"/><path fill="#ffca61" d="M8 1h2v1h-2zM8 16h2v1h-2z"/><path fill="#fff7e3" d="M3 5h10v1h-10zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h3v1h-3zM11 12h3v1h-3zM6 15h6v1h-6z"/><path fill="#d6cbb0" d="M13 5h1v1h-1zM4 16h2v1h-2zM12 16h2v1h-2z"/><path fill="#a2b2ae" d="M14 5h1v1h-1zM14 6h1v1h-1zM14 7h2v1h-2zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1z"/><path fill="#76abbe" d="M4 6h10v1h-10zM1 8h1v1h-1zM16 8h1v1h-1zM1 9h1v1h-1zM16 9h1v1h-1zM4 11h10v1h-10zM7 14h4v1h-4z"/><path fill="#b9e1d8" d="M5 8h2v1h-2zM11 8h2v1h-2zM5 9h2v1h-2zM11 9h2v1h-2z"/><path fill="#cb6841" d="M6 12h5v1h-5zM7 16h1v1h-1zM10 16h1v1h-1z"/></svg><p><strong>Markets &amp; AI</strong><br>I follow stocks and economics. I can spend hours debating what AI will change next and how much of it is already priced in.</p></div>
 <div class="hobby"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OCAyOCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHBhdGggZmlsbD0iIzIzMzU0YiIgZD0iTTEgM2g5VjFoNHYyaDl2Mkgxem0zNCAwaDlWMWg0djJoOXYySDM1ek04IDZoOHY1aDVWOWgxNnYyaDVWNmg4djhoLTh2MmgtNXY1aC0zdjRIMjR2LTRoLTN2LTVoLTV2LTJIOHpNMTYgMTloM3Y2aC0zem0yMyAwaDN2NmgtM3oiLz4KPHBhdGggZmlsbD0iIzg0OWNhOSIgZD0iTTEwIDhoNHY0aC00em0zNCAwaDR2NGgtNHptLTIxIDNoMTJ2Mmg1djJIMTh2LTJoNXptMyA3aDZ2NWgtNnoiLz4KPHBhdGggZmlsbD0iI2Q1NWYzOCIgZD0iTTExIDloM3YyaC0zem0zMyAwaDN2MmgtM3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQgMTFoOXYxaC05em0zIDhoMnYyaC0yeiIvPjwvc3ZnPgo=" alt=""><p><strong>Flight practice</strong><br>I just picked up a mini drone. I’m learning to fly it and hoping to get certified.</p></div>
@@ -818,25 +847,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h3>Following the disconnect</h3><p>The server used a lock to keep two threads from changing the player list at once. On the disconnect path it still held that lock while broadcasting the update. The broadcast could end up waiting for the same lock, leaving the match stuck.</p>
 <h3>Releasing the lock first</h3><p>I moved the broadcast outside the locked section. The server could finish changing the player list, release the lock, and then notify everyone else. The remaining players could finish their round.</p>
 <p>Now when I review a lock, I also follow the functions called while it’s held. That’s where the wait was hiding.</p>
-</dialog>
-<dialog id="my-story" aria-labelledby="journey-title">
-<form method="dialog"><button>Close ×</button></form>
-<div class="eyebrow">About me</div>
-<h2 id="journey-title">A change of plans</h2>
-<p>I was partway through an urban engineering degree in Korea when I went into the army. I thought I’d go back to studying how people move through cities.</p>
-<h3>Following a cable</h3>
-<p>Every time our unit moved, we had to get the phones and IP network working again. When a phone stayed silent, I could follow its cable, check the patch panel and narrow the problem down to a switch port. Once the phone worked, I still wanted to know what happened beyond that switch.</p>
-<p>I started reading about networks and then about the computers on either end. What drew me to software was the chance to take a problem I’d noticed, build something myself and see if it helped.</p>
-<h3>The person who put Canada on my map</h3>
-<p>A fellow soldier in the same role was studying at UBC. He told me what it was like to study computer science and work in Canada. I’d been looking at schools, but that conversation made it feel possible to start over in another country.</p>
-<p>After a lot of thought, I left my program in Korea. I narrowed my choices to UBC and Simon Fraser University. I picked SFU because I wanted to get to know people who grew up here and learn about Canada through everyday life on campus.</p>
-<p>I started taking English seriously around the same time I was learning computing from scratch. I’m proud of the small milestones. These days I can ask someone what frustrated them about an app I made, follow up and come away with an idea I hadn’t considered.</p>
-<h3>Getting an idea into someone’s hands</h3>
-<p>When people ask if AI makes me nervous about becoming a developer, I usually end up telling them why I’m excited. I used to spend so long getting a first version working that it took ages to find out whether I’d even understood the problem. With AI, I can try an idea sooner. I still have to understand the system, test what breaks and decide which tradeoffs are worth making.</p>
-<p>One question keeps coming up in Vancouver. How do you make a new friend when everyone seems to have their own circle already? I’ve heard it often enough to start experimenting with what makes the first interaction easier.</p>
-<p>With <a href="#trymydays">TryMyDays</a>, I wanted someone who liked a friend’s routine to be able to try it and send back their version. With <a href="#campus">Still on Campus</a>, I went a step earlier. What if two people don’t know each other yet? A quick game gives them a reason to talk.</p>
-<p>Some students told me they met alumni in the game and stayed in touch on LinkedIn. That’s the part I keep thinking about. Something I built gave two people a reason to meet, and they took it from there.</p>
-<p>I expect to graduate in spring 2028. For my next co-op, I’d love to work with people who enjoy following a problem all the way from a user’s comment to a fix we can measure.</p>
 </dialog>
 <dialog id="desk-story" aria-labelledby="desk-title"><form method="dialog"><button>Close ×</button></form><div class="eyebrow">Aiden’s computer</div><h2 id="desk-title">Developer notebook</h2><p>Pick a story to see what happened behind the screen.</p><button class="pick" data-open="campus-story"><small>Still on Campus / 3 notes</small>Multiplayer, player feedback and server updates</button><button class="pick" data-open="video-story"><small>TryMyDays / 4 notes</small>Playback, database performance and uploads</button><button class="pick" data-open="scan-story"><small>Preflight Guard</small>Which warnings should stop a release?</button><button class="pick" data-open="engine-story"><small>Social Gaming Platform</small>Catching a broken rule before anyone joins</button><button class="pick" data-open="rush-story"><small>Reaction Rush</small>How one disconnect froze a match</button></dialog>
 
@@ -1060,7 +1070,17 @@ function unlockMusic(e){
 }
 for(const event of ['click','keydown','pointerup'])document.addEventListener(event,unlockMusic);
 playTrack(true);
-document.querySelectorAll('#my-story a').forEach(a=>a.onclick=()=>byId('my-story').close());
+byId('readBio').onclick=()=>{
+ const more=byId('restOfStory'),button=byId('readBio'),top=button.getBoundingClientRect().top;
+ more.hidden=!more.hidden;
+ button.setAttribute('aria-expanded',String(!more.hidden));
+ button.textContent=more.hidden?'Read more ↓':'Show less ↑';
+ if(more.hidden)button.scrollIntoView({block:'center',behavior:'instant'});
+ else{
+  more.tabIndex=-1;more.focus({preventScroll:true});
+  if(top>innerHeight*.6||top<0)more.scrollIntoView({block:'start',behavior:'instant'})
+ }
+};
 
 document.querySelectorAll('[data-jump]').forEach(b=>{
  b.onclick=()=>{const item=byId(b.dataset.jump);item.focus({preventScroll:true});item.scrollIntoView({block:'start',behavior:paused?'instant':'smooth'})};
@@ -1319,98 +1339,93 @@ function drawFlight(){
 
 </script>
 <script>
-// Binary order: sketchbook/photos, planning/baking, job/studio,
-// home/abroad, marriage/single, reunion/train. Avatar never changes the outcome.
+// Routes use six bits in the same order as the decisions below.
 const journey=(()=>{
 const endings=`
-The longer crossing|At your birthday picnic, your spouse unfolds your teenage street sketches. Outside, a whole kindergarten class crosses on one green light you helped lengthen.|Sometimes a few extra seconds are a lifetime of kindness.
-Window seat|On your anniversary train, you draw the town you helped plan. Your spouse pencils in the bench where you first kissed.|The heart keeps its own street names.
-The borrowed street|Your neighbours close the street for your birthday. Someone has chalked your first street design onto the pavement, complete with an enormous slide.|Leave a little room in the plan for play.
-End of the line|You ride the line you helped plan all the way to the sea. In your sketchbook, a passenger adds the best place to get fries.|A good map has room for another hand.
-Two hometowns|Your spouse hangs your old drawings beside plans of the plaza you helped build abroad. At dinner, friends from both cities argue about which one has better benches.|You can belong to two places at once.
-The quiet carriage|You and your spouse take a rail holiday across your adopted country. Your old notebook finally fills up with sketches of places you can reach without a car.|There is joy in travelling through an idea you once had.
-A very long table|You host dinner in the first public square you worked on abroad. A neighbour hands you a sketch of the square, with you at the head of the table.|Stay long enough and you become part of the landscape.
-The pocket atlas|On a solo train trip you turn your sketches of your adopted city into a tiny guide. A stranger asks for a copy before you finish the cover.|What comes easily to you can open a door for someone else.
-A garden in the margin|Your spouse brings out a drawing you made at seventeen. Your little design studio turned that patch of weeds into the garden where everyone is eating cake.|Some ideas need years of sunlight.
-The tiny office|From your train window you spot the old shop where you opened your studio. Your spouse still remembers how you both had to stand up to open the door.|A small beginning can hold a very big life.
-An open gate|Your former apprentices arrive for supper carrying drawings. They’ve designed a courtyard for your block and saved the sunniest corner for you.|Teach someone to draw and one day they may draw you a garden.
-The slow survey|You spend a month on trains, sketching the station squares your studio designed. At the last one you stay to watch a chess match until dusk.|You’re allowed to linger in the places you worked so hard to reach.
-First client|At dinner in your adopted city, your spouse introduces the neighbour who gave your studio its first job. You pull out the original plan, drawn on a paper bag.|Trust often arrives before the proper stationery.
-The paper bridge|On the train across the border your spouse slips a drawing into your notebook. It’s the first footbridge your little studio built abroad, drawn from memory.|The best souvenirs are sometimes someone else’s memories.
-Shared shade|Your friends abroad gather under trees you drew as tiny circles for your first client. You push three tables together and still run out of shade.|Plant for a gathering you can’t yet imagine.
-An extra platform|You close your studio for the summer and board a train with a blank sketchbook. By noon you’re drawing an imaginary station with a library for a roof.|Curiosity makes excellent company.
-Blueprint for a cake|At the reunion your spouse cuts into a cake shaped like your old school. Years in a hotel kitchen finally taught you how to make the roof stay on.|Even a serious drawing can turn into dessert.
-A sweet detour|On the train you and your spouse split a pastry from the hotel where you trained. You still draw the layers before taking the first bite.|Keep the rituals that make an ordinary morning yours.
-Table for twelve|You invite the night shift over after your last hotel breakfast service. You draw everyone’s favourite pastry on a place card and keep the floury hugs.|A career can be measured in the people who stay for breakfast.
-A baker’s field notes|You take the train from bakery to bakery, sketching ovens and tasting the local bread. The last baker asks you to sign the drawing.|There’s always more to notice when you’re hungry.
-The welcome cake|At your new home abroad, your spouse serves a cake shaped like the hotel where you got your start. Everyone insists on eating their own window.|A strange skyline can become familiar one window at a time.
-The pastry map|You and your spouse take a train through your adopted country. The route follows a trail of tiny croissants you drew in the margins years ago.|Follow a small delight and see how far it takes you.
-The midnight shift|Your old hotel crew shows up at midnight with candles. You draw a ridiculous portrait of everyone around your kitchen table, still in their tall hats.|Midnight is morning to the right crowd.
-One more lesson|On a train abroad you sketch a spiral bun. The woman opposite folds her napkin to show you a better twist, and you both burst out laughing.|An expert can still be a delighted beginner.
-The first sign|Your spouse finds the pencil sketch for your bakery sign. You hang it above the birthday table, right beside the real one, now faded by thirty summers.|Let time leave its fingerprints on the things you love.
-Closed for cake|You and your spouse put a hand-drawn sign in the bakery window and catch the train. For once someone else is making your birthday cake.|A day off belongs in the recipe too.
-The flour mural|At your bakery reunion, regulars cover a paper tablecloth with drawings of their favourite buns. You frame it in the window the next morning.|A neighbourhood is a collection of small loyalties.
-An edible railway|You hand the bakery keys to your apprentice and take a long train ride. Your notebook fills with plans for a gingerbread railway to build together this winter.|Handing over the keys leaves both hands free to play.
-A sign in two languages|Your spouse hangs your first hand-lettered menu in the bakery abroad. Everyone at supper still calls the buns by the names you invented before you knew the words.|A warm loaf can start a conversation in any language.
-Bread on board|Your spouse packs the rolls that got your bakery through its first winter abroad. You sketch the passing mountains while the whole carriage asks what smells so good.|Carry a little of home into the unknown.
-Sunday regulars|At your bakery abroad you sketch portraits of the regulars on their bread bags. They surprise you at dinner with a portrait of you, apron and all.|People notice the person who notices them.
-The travelling oven|You take a train across your adopted country with a notebook of oven designs. A month later, the bakery has a tiny travelling twin on wheels.|There are plenty of ways to take a favourite place with you.
-The same corner|Your spouse gathers your school friends on the corner in your oldest photo. It’s a pedestrian plaza now, thanks in part to you. Everyone strikes the same terrible poses.|A place can change and still keep a promise.
-Back row, left|On the train through town your spouse spots a face in your class photo. It’s the friend who helped win support for the station outside your window.|Look closely at the people who were there at the beginning.
-The class picnic|You book the park your city team helped restore. Your classmates arrive with folding chairs, and this time you make sure the photographer is in the picture.|Set the timer and step into the frame.
-A stranger’s stop|You ride the tram route you worked on and photograph every stop. At the last one, a stranger offers to take your picture. It’s your favourite of the lot.|It feels good to be seen once in a while.
-The welcome committee|At home abroad, your spouse sets out photos of your first planning meeting. Half the people around the dinner table once argued with you about a bike lane.|A good disagreement can be the start of a long friendship.
-Two tickets home|On a train with your spouse you compare photos of your first city and the one you helped shape abroad. You both call the next station home.|Home can be a word you learn to say twice.
-First snow|You host the neighbours who helped you through your first winter abroad. Your photo of their footprints became the path the city paved through the park.|People often show you the way before you ask.
-The empty square|You catch the early train to photograph a square you helped design abroad. It’s already full of dancers. You put the camera away and join in.|Sometimes the best picture is the one you miss.
-Before and after|At your studio’s birthday dinner, your spouse projects photos of the old parking lot onto the wall of the busy market you designed there.|It takes imagination to see a gathering in an empty lot.
-Five stops together|You and your spouse ride the train to five places your studio helped change. Your favourite photo is still the two of you eating chips on the platform.|Ordinary moments age beautifully.
-The little cinema|You turn your studio wall into a screen for old neighbourhood photos. At supper, a former classmate recognises the shop where you first dreamed up the studio.|A city remembers through the people who tell its stories.
-The unofficial tour|You take a train to visit a former intern’s first plaza. She hands you a camera and points out all the corners you taught her to look for.|A good teacher gets to see through someone else’s eyes.
-The borrowed projector|Your spouse screens the photos that won your first overseas commission. The neighbours cheer loudest for the dog who wandered into every shot.|A little imperfection makes a story worth retelling.
-A different angle|On holiday by train, your spouse photographs you admiring a station roof. Your studio designed the square outside, but today you’re happily off duty.|You don’t have to make a beautiful thing to enjoy it.
-The new local|You invite the block over to your studio abroad. You show a photo of the day you arrived, and a neighbour points out her younger self in the background.|Some friendships begin long before the introduction.
-A roll of film|You take the scenic train with the old camera that helped launch your studio abroad. You give yourself exactly one roll of film and a whole week to use it.|A limit can be an invitation to look longer.
-A birthday in layers|Your spouse brings your school friends to the hotel for cake. You’ve recreated the lopsided one in your graduation photo, right down to the missing corner.|Some things are worth getting beautifully wrong again.
-The breakfast train|On your first free Saturday after years of hotel shifts, you and your spouse take the morning train. Your first holiday photo is breakfast served to you.|Let somebody else butter the toast today.
-The kitchen album|Your hotel crew comes over with a photo album full of flour fights and first attempts. The youngest baker has made your favourite tart without asking.|The things people remember about you can be wonderfully small.
-The early light|You trade the hotel’s dawn shift for a sunrise train. Years of waking before the city have made you a very good photographer of empty streets.|An old habit can find a lovely new purpose.
-A familiar face|Your spouse spots a school friend in an old photo and secretly invites them abroad. You walk out of the hotel kitchen carrying dessert and nearly drop it.|Distance can disappear in the time it takes to recognise a smile.
-Another sunrise|On the train through your adopted country, you and your spouse photograph the sunrise. For decades you watched it from the hotel kitchen and described it over dinner.|What a gift to finally share the view.
-The long breakfast|Your hotel friends abroad arrive with food from six different kitchens. You take a photo of the table and decide to make breakfast an all-day affair.|A feast starts when someone pulls up another chair.
-Postcards at dawn|You take the first train out of your adopted city. At each stop you send a breakfast photo to the old hotel crew. By noon they’ve sent a dozen back.|Travelling alone can still be a group conversation.
-The window seat|You and your spouse invite your old friends back to the bakery. The window is full of school photos, and the same friends still fight over the same chair.|Familiar laughter is a very good reason to stay.
-Something for the ride|You lock the bakery and board a train with your spouse. Inside the lunch bag is a photo from opening day and two buns from your first menu.|Save a taste of where you started.
-The wall of regulars|For your birthday, everyone in the bakery’s photo wall turns up in person. You squeeze in one more chair, then six more.|A full table is a fine kind of wealth.
-A route in crumbs|You leave the bakery in good hands and follow a railway map your regulars covered in pastry recommendations. You send them photographic proof of every bite.|Trust the people who know your favourite snacks.
-Opening night, again|At your bakery abroad, your spouse recreates the photo from opening night. This time the queue curls around the block and everyone gets a slice.|It can take years to see how many people were rooting for you.
-The honeymoon tin|You and your spouse finally take the rail trip you postponed to open the bakery abroad. The biscuit tin holds your wedding photo and two first-class tickets.|A delayed dream can still arrive right on time.
-A second family album|Your bakery abroad hosts a potluck. Your youngest regular takes the group photo and insists you stand in the middle. You put it beside your old class picture.|Family can grow one familiar face at a time.
-Last train, first page|You board the night train with your camera and a box of pastries from your shop abroad. By the next station you’ve made a friend and started a new album.|There’s no age limit on a first chapter.
+The class photo|Your spouse rounds up your old study group and your first teammates from work. This time you stand in the back row on purpose. You’re laughing too hard for the camera.|The best part of studying together was the together.
+Two tickets, no timetable|On the first Monday of retirement you and your spouse board a train with an empty calendar. You miss your stop on purpose.|Leave a little of the map unfolded.
+An open invitation|You invite an old classmate and a colleague over for dinner. Forty people turn up for the tenth anniversary of that dinner.|A tradition begins the second time someone says yes.
+A student again|You spend a month in a new country learning to introduce yourself. By the last day the person at the corner shop saves you a seat.|You can be a beginner at any age.
+Both halves of home|Your spouse books one long table. Your university friends fly in and meet the colleagues who welcomed you abroad. By dessert you can’t tell which group is which.|A life can have more than one hometown.
+The long way back|Your old company flew you here in nine hours. You and your spouse take nine months to get back, sending postcards to everyone who helped you settle in.|Some distances deserve to be savoured.
+The spare key|The friend who lent you a mattress when you moved abroad brings a new arrival to dinner. You hand over your spare key before anyone asks.|Pass on the welcome you still remember.
+A pocket dictionary|You travel alone with the dictionary you used on your first day abroad. Every new friend circles a word they think you’ll need. The margins fill up first.|Curiosity travels light.
+The folding chairs|Your spouse finds the chairs from the little office you rented after university. Your cofounder insists on sitting in one at dinner, even after it folds up under them.|Keep the stories from before it all worked out.
+Out of office|Your business runs for a month without you. On a ferry with your spouse, you turn off your phone for the first time and spot a pod of dolphins.|Trust makes room for wonder.
+The original two|You and your cofounder invite everyone who ever helped out for free. You need a bigger garden and a second grill.|Success has a surprisingly long guest list.
+An idea on a napkin|A solo trip turns into a string of dinners with fellow travellers. On the last night you sketch a wonderfully impractical idea on a napkin. You keep it.|An idea is allowed to be fun.
+Two first customers|Your first customers from both countries meet at your anniversary dinner. Your spouse tells them you still have both receipts framed at home.|Remember the people who took a chance on you.
+The second honeymoon|Years ago you postponed your honeymoon to open that second office. You finally take it, and this time there’s no return date.|A promise can wait for you to grow into it.
+The big translation|At your garden party your friends from home try to tell your overseas team a joke from university. Three translations later, everyone is crying with laughter.|Laughter takes the scenic route across languages.
+A new kind of trip|You go back to the city of your first overseas deal. This time you spend a week wandering its back streets and never once enter an office.|You can visit the same place for the first time twice.
+Friday payday|You and your spouse recreate the dinner you bought with your first paycheque. Your old workmates still argue about who ordered three desserts.|A little money can buy a very long memory.
+The envelope|At eighteen you put a little of each paycheque aside for a trip. Tonight you and your spouse watch the sun set over the island on that envelope.|Small promises add up.
+The first shift|Your first supervisor comes to dinner and brings a photo of you on day one. The youngest person you trained sits beside you in the new one.|One good teacher can reach across generations.
+The suitcase test|At eighteen you could pack everything you owned in one bag. Decades later you set off alone with the same bag and enough time to go anywhere.|Knowing what to leave behind is a kind of freedom.
+Three time zones|Your spouse sets three clocks above the dinner table for everyone joining from abroad. Nobody looks at them until sunrise.|People worth staying up for keep you young.
+A familiar arrival|You and your spouse revisit the airport where you landed alone for work. Today someone is holding a hand-painted sign with both your names.|One day the unfamiliar becomes the place you’re missed.
+The welcome dinner|Your old team used to invite you over on holidays when flights home were expensive. Now you host, and there’s always a chair for the newest arrival.|You get to choose the customs you carry forward.
+One more stop|You visit a friend in every city you worked in. On the last leg you buy a ticket to a place where nobody knows you yet.|Confidence is a collection of first days.
+A place of our own|Your spouse opens the doors of your old workplace for a reunion. You and your first business partner find the corner where you used to plan your escape on lunch breaks.|Big plans fit into short lunch breaks.
+The van|The van that carried your first deliveries now has a bed and two mugs in the back. You and your spouse follow the coast until winter.|An old dream can give a new one wheels.
+Dinner on me|You bring your first boss and your first employee to the same table. The bill arrives and all three of you reach for it.|Generosity has a way of coming back with company.
+No business cards|On your first solo holiday in years, someone asks what you do. You look down at the sand between your toes and say, “Mostly swim.”|You get to write a new introduction.
+The extra leaf|Your spouse pulls out the extension for the table you bought when the business went overseas. By dessert even the neighbours have brought chairs.|Home grows with every place you set.
+The first order|You take your spouse to meet the person whose first order brought you abroad. They insist on showing you their favourite swimming spot instead of the office.|Follow a good connection beyond the transaction.
+The midnight toast|Your two teams surprise you with a toast in each other’s languages. You recognise the first phrase you learned abroad. It means “stay a little longer.”|Some words are worth learning twice.
+The empty notebook|You carry a notebook around the world the way you used to on business trips. By the time you get home it’s full of pressed flowers.|You decide what deserves a page.
+The yearbook dare|Your spouse dares you to recreate your most embarrassing school photo. Your university friends and workmates all volunteer to be in it.|You’re never too grown up to be ridiculous together.
+Back row seats|You and your spouse take an overnight bus along the coast. Sharing snacks in the back row, you feel sixteen again, only this time there’s no curfew.|Growing older comes with a few excellent privileges.
+Everybody knows somebody|Your school friends meet your work friends at a picnic. Two of them disappear for a walk and come back holding hands.|An invitation can change a story you’ll never have to write.
+The accidental reunion|You send a travel photo to your old university group. A friend recognises the street and walks around the corner ten minutes later.|The world gets smaller with every friend you make.
+Same silly pose|Your spouse holds up your school photo so everyone can copy the pose. Your friends from two countries spend the rest of the evening trying to get it wrong.|Some memories get better with bad imitations.
+Another first date|In every country you visit, you and your spouse take turns planning a first date. Tonight one of you is waiting by a gate with flowers.|Familiar people can still surprise you.
+The long table|You bring your old university crowd to the little park where you made your first friends abroad. Nobody goes home until the lights go out.|An ordinary place becomes precious in good company.
+The station bench|You meet another solo traveller on a station bench. You share a picnic, trade routes and each set off on the other’s adventure.|A detour can be someone else’s favourite road.
+The bet|Your spouse digs up an old university bet about which friend would start a company first. You won. Everyone agrees you still owe them dinner.|Being right tastes better when you share dessert.
+Two weeks became two years|You and your spouse leave for two weeks when your team takes over the business. Two years later you’re still sending them photos of breakfast.|A good team gives you time back.
+Founding members|Your first business partner arrives at the party with the friends who talked you into going out at sixteen. They all claim credit for your people skills.|Some of your best lessons happened after school.
+The long weekend|For years you and your cofounder promised each other a proper break. You send a postcard from a mountain village. A reply arrives from a beach.|You can build together and wander apart.
+A very late housewarming|You were too busy opening a business abroad to throw a housewarming. Your spouse finally hosts one. Everyone brings a memory of your first year.|There’s still time to celebrate how far you’ve come.
+The world tour|You and your spouse visit the friends who tested your first idea at university. They’ve scattered across four continents. You’re delighted about the inconvenience.|Friendship makes a wonderful itinerary.
+The night shift|You invite the team that helped you open abroad for a late dinner. Someone produces your old school photos. Nobody believes that haircut was fashionable.|Let the people who know you now meet who you were.
+A familiar face in the crowd|In a country you’ve never visited, someone recognises the little company you started with a friend. You send your cofounder a grinning selfie.|A small beginning can travel farther than you do.
+After the bell|You and your spouse host a reunion outside your old high school. Your friends are waiting there again. This time you’ve brought enough food for the whole street.|Keep showing up for the people who waited for you.
+The first payday trip|You take your spouse on the weekend trip you once planned on your first salary. You still split a giant ice cream and miss the last bus.|The good parts of being young are yours to keep.
+The lunch club|Friends from school and your first job start meeting for lunch at your place. You’ve been “trying it once” every Sunday for twelve years.|A good habit can start with an excuse to see someone.
+The day off|You used to swap shifts for a single afternoon at the beach. Now you spend a whole summer following the coastline with a towel and a book.|Give an old pleasure the time it deserves.
+The welcome home sign|Your spouse finds the sign your colleagues made when you transferred abroad. Your oldest friends add their names to the back. You hang it up both ways.|You can belong on both sides of an ocean.
+The missed flight|You and your spouse miss a flight while catching up with an old friend. Over a second pot of tea, you decide to stay the week.|The people you stop for are part of the journey.
+Friday nights|You revive the Friday nights you loved at sixteen in the country you moved to for work. Your new neighbours bring games you’ve never played.|Traditions are portable.
+A ticket for one|You’ve crossed borders for work for years. Today you pick a destination by closing your eyes over a map. You land on an island and book the boat.|It’s enough to go because you want to.
+The old group chat|Your spouse reads out the messages from the night you and a friend decided to start a business. Half the people at dinner had offered to help by morning.|Hold on to the friends who say “when do we start?”
+Closed for summer|You and your spouse hang a holiday sign like the one you always wanted to put up in your first year of business. Then you go chase the sun.|Rest belongs in the plan.
+The borrowed table|You started a business on a table borrowed from a school friend. Tonight you return it covered with dinner for everyone who helped.|Gratitude can be served family style.
+The best review|On a solo trip you eat at a tiny family business. You remember how much your first review meant and write one before you leave. The owner beams.|Be the stranger you needed on day one.
+The whole street|Your spouse invites the neighbours who helped you settle abroad. Your old friends fly in early to help cook. By sunset the party fills the street.|You can grow roots in more than one garden.
+A holiday with no pitch|You and your spouse go back to the seaside town where you won your first overseas customer. The only thing you sell this time is the idea of staying another week.|Make time for the view you once rushed past.
+The second family|You invite the friends who became family while you were building a business far from home. Someone hands you a spare key to the house next door.|Family can begin with a knock on a door.
+One more lifetime|Travelling alone, you spot a group of friends laughing outside a high school. You send a photo to your oldest friend. A minute later your phone rings.|You can start again without leaving yourself behind.
 `.trim().split('\n').map(row=>row.split('|'));
 const stage=byId('life'), title=byId('life-title'), description=byId('lifeText'), thought=byId('keepsake');
 const back=byId('backLife'),restart=byId('restartLife'),options=[...byId('lifeChoices').children];
-const key='ap-lifetimes-v1';
+const key='ap-lifetimes-v2';
 const found=new Set();
 try{
  for(const i of JSON.parse(localStorage.getItem(key)||'[]'))if(Number.isInteger(i)&&i>=0&&i<64)found.add(i)
 }catch{}
 let hero=null,path=[],time=0,scene;
-const ages=[17,18,26,31,38,60];
+const ages=[16,18,25,30,36,55];
 function story(){
- const [photos,bake,own,away,single]=path;
- if(hero===null)return ['One More Lifetime','What if you could grow up all over again? Pick a character, then make six choices.','Play as a man','Play as a woman'];
+ const [young,work,own,away,solo]=path;
+ if(hero===null)return ['If I Could Live Again','Imagine waking up at sixteen, knowing everything you know now. Pick a character and see where six choices take you.','Play as a man','Play as a woman'];
  switch(path.length){
- case 0:return ['One last evening before exams','Your friends are catching the train to the beach. You’ve also been looking forward to a quiet evening finishing a school project on the streets around your station.','Stay and sketch the streets','Go take photos with friends'];
- case 1:return ['Two offers on the same morning',(photos?'Your beach photos now hang in the station café.':'The station café has your street sketches on display.')+' You’ve been accepted to study urban planning. The baker downstairs has also offered to teach you everything she knows.','Go to university','Apprentice at the bakery'];
- case 2:return bake?['Who gets the first loaf?','After years of early mornings, you’ve saved enough to rent a tiny shop. A hotel by the station wants you to join its pastry team.','Join the hotel kitchen','Open a bakery']:
- ['Who gets your first pitch?','You’ve spent a few years designing public spaces. The city offers you a permanent job just as a friend suggests opening a small design studio together.','Work for the city','Start a design studio'];
- case 3:{
- const work=bake?(own?'Your bakery sells out most mornings.':'You’re in charge of breakfast at the hotel.'):(own?'Your studio has a waiting list.':'You know your city’s streets by heart.');
- return ['A one-way ticket?',work+' A friend overseas sends you a lead on '+(own?'a space to set up shop':'a similar job')+' in a seaside town. The train to the airport leaves at dawn.','Put down roots here','Start fresh abroad']
- }
- case 4:return ['What does home look like?',(away?'Seven years in a new country and you finally know the neighbours by name.':'You’re still a short walk from the café where it all began.')+' You’re imagining the next twenty years. Who do you see coming through the door?','Marry someone I love','Stay single, close to friends'];
- case 5:return ['A birthday to remember',(single?'Your closest friends offer to organise a party.':'Your spouse asks how you’d like to celebrate.')+' You find your old '+(photos?'camera':'sketchbook')+' beside a railway timetable. There’s still time to book a trip.','Bring everyone together',single?'Take a solo train trip':'Take the train together'];
+ case 0:return ['How would you spend high school this time?','School’s out for the day. Your friends are waiting outside. So is the person you’ve had a crush on all year. This time around, how will you spend those afternoons?','Put more time into studying','Go out, fall in love, have fun'];
+ case 1:return ['Would you go to university?',(young?'You still have the photo from your first date tucked inside your yearbook.':'All those hours at the library paid off. You got into your top school.')+' Graduation is here. Would you spend the next few years earning a degree or start earning a living right away?','Go to university','Start working at 18'];
+ case 2:return ['A steady job or your own business?',(work?'After seven years of hearing customers ask for the same thing, you and a friend have an idea for a business.':'An idea you and a friend had at university keeps coming up whenever you meet.')+' You’ve just been offered a good salary at a big company. That same afternoon, your friend calls. “Should we finally do it?”','Take the job','Start a business together'];
+ case 3:return ['Would you start over in another country?',(own?'Your biggest client wants you to open an office in their country.':'Your company offers you a transfer overseas.')+' You’ve always wanted to live abroad. Then you picture missing all those ordinary dinners with the people you love.','Stay close to home','Move abroad'];
+ case 4:return ['Do you want to get married?',(away?'Six years ago you arrived with two suitcases. Now you know half the people on your street.':'Your friends still have keys to your place. Someone’s always dropping by.')+' You like the life you’ve made. When you picture the next twenty years, what feels right for you?','Get married','Stay single'];
+ case 5:return ['What did you mean by “someday”?',(solo?'You’ve built a life on your own terms. While clearing out a drawer, you find':'You and your spouse are sorting through old boxes when you find')+' a list of things you wanted to do someday. You wrote it at sixteen. Now that you can work less, which one gets your time?','Bring everyone I love together',solo?'Travel the world on my own':'See the world together'];
  }
 }
 function update(focus=false){
@@ -1418,6 +1433,14 @@ function update(focus=false){
  stage.toggleAttribute('data-intro',intro);stage.toggleAttribute('data-final',final);
  restart.hidden=back.hidden=intro;
  thought.hidden=!final;
+ const timeline=byId('timeline');
+ timeline.hidden=!final;timeline.open=false;
+ if(final)timeline.querySelector('ol').replaceChildren(...path.map((bit,i)=>{
+  const item=document.createElement('li'),age=document.createElement('span');
+  age.textContent='Age '+ages[i];
+  item.append(age,[['Studied after school','Made time for friends and dates'],['Went to university','Started working'],['Joined a company','Started a business'],['Stayed close to home','Moved abroad'],['Got married','Stayed single'],['Brought everyone together','Travelled the world']][i][bit]);
+  return item
+ }));
  let lines=story();
  if(final){
   const id=path.reduce((n,b)=>2*n+b,0);
@@ -1432,7 +1455,10 @@ function update(focus=false){
  title.textContent=lines[0];description.textContent=lines[1];
  options.forEach((o,i)=>o.textContent=lines[2+i]);
  byId('collected').textContent=found.size+' of 64 endings found';
- scene=landscape();draw(time);
+ const label=byId('memory');
+ label.hidden=intro;
+ label.textContent=intro?'':(final?'Age 68 / ':path.length?'Age '+ages[path.length-1]+' / ':'')+captions[memory()];
+ scene=intro?landscape():setting();draw(time);
  if(focus){
   title.focus({preventScroll:true});
   const r=stage.getBoundingClientRect();
@@ -1460,7 +1486,7 @@ function landscape(){
  ['#35658a','#81bac5','#ffe7ad'],['#373b61','#b56475','#ffbf77'],
  ['#2b3256','#96578d','#fda590'],['#27546b','#88c5bb','#ffe0a7'],['#181936','#46406d','#f88a79','#ffd491']];
  sky(palettes[n],72);
- const sun=path[3]?301:239;
+ const sun=239;
  for(let i=0;i<105;i++){
   const x=rnd()*540,y=rnd()*43;
   if(n!==2&&n!==5){if(i%19===0)star(x,y,'#ffeab4');else box('#fff4c399',x,y)}
@@ -1509,15 +1535,16 @@ function landscape(){
 }
 function draw(t){
  time=t;
+ if(hero!==null)return illustrate(t);
  const {g,box,disk,line,star}=pen;
- const n=path.length,intro=hero===null,night=n===6,outline='#201c32';
+ const outline='#201c32';
  g.drawImage(scene,0,0);
  for(let i=0;i<9;i++){
   let x=190+i*21+Math.sin(i+t/1800)*4;
   box('#fff2bf',x,72+i%3*3,Math.round(2+1.6*Math.sin(t/550+i)))
  }
  // Scratch-built commuter train behind the platform.
- const tx=night&&path[5]?137+Math.sin(t/1100)*3:Math.floor(t*.035+333)%910-345;
+ const tx=Math.floor(t*.035+333)%910-345;
  for(let j=0;j<5;j++){
   const x=tx+j*64;
   box('#29233b',x,62,64,18);box('#b46857',x+1,61,61,17);box('#ffe1ae',x+2,62,59,12);
@@ -1560,25 +1587,267 @@ function draw(t){
   for(const side of [-1,1]){b(outline,side*4-1,-27,2,blink?1:3);b('#de7864',side*6-1,-24,2,1)}
   b('#813d40',-1,-23,3,1);
   if(femme){b('#ffbe77',7,-33,3,3);b('#ffebe2',6,-32,5,1)}
-  if(age>=2&&path[1]){b(cream,-7,-15,14,6);b('#d6935e',-5,-14,10,2)}
-  if(age===2&&!path[1]){b(outline,-13,-37,26,3);b(outline,-8,-40,16,4);b(gold,11,-35,1,6)}
-  if(age>0&&path[0]){b(outline,-5,-16,10,7);b('#97abc1',-2,-15,5,5);b(ink,-1,-14,3,3)}
  }
- const x=intro?246:n>=5&&!path[4]?252:270;
- traveller(x,111,hero===1,hero?'#c8574e':'#258e95',n);
- if(intro)traveller(294,111,true,'#c8574e',0,2);
- if(n>=5&&!path[4])traveller(288,111,!hero,'#af774b',5,3);
- if(night&&!path[5]){
-  for(let i=0;i<4;i++)traveller([200,226,313,340][i],114,i%2,['#836393','#a2425d','#3b8c73','#e39549'][i],0,i+1);
-  for(let i=0;i<27;i++){let y=23+9*Math.sin(i*Math.PI/13);box(i%2?'#ffcf78':'#ff958b',166+i*8,y,3,4)}
- }else{
-  const j=intro?267:x-23;
-  box(ink,j,94,7,6);box(gold,j+1,95,5,4);
-  box(ink,j-5,98,17,13);box(n>=3&&path[2]?'#458278':'#b8523f',j-4,99,15,10);
-  box(cream,j-1,99,2,10);box(gold,j+6,99,2,10);
- }
+ traveller(246,111,false,'#258e95');
+ traveller(294,111,true,'#c8574e',0,2);
+ const j=267;
+ box(ink,j,94,7,6);box(gold,j+1,95,5,4);
+ box(ink,j-5,98,17,13);box('#b8523f',j-4,99,15,10);
+ box(cream,j-1,99,2,10);box(gold,j+6,99,2,10);
  for(let i=0;i<7;i++){let X=200+i*23,Y=9+(i*11)%20;if(Math.sin(t/600+i*4)>.2)star(X,Y,'#fff0bc')}
 }
+// Opening postcard and twelve memories. Each memory shows the decision just made.
+function memory(){
+ const n=path.length;
+ return n?2*n-1+path[n-1]:0
+}
+const captions=['After school','Late nights at the library','First love','University days','My first paycheque','The new job','Opening day','Close to home','A new country','Our wedding','A place of my own','Everyone together','Around the world'];
+function setting(){
+ const m=memory(),night=[1,2,5,10,11].includes(m);
+ return backdrop('station',p=>{
+ const {box:b,disk:d,line:l,sky,rnd:r,star,mist,ridge}=p;
+ const dark='#23213c',wood='#844751',lit='#ffd78e',brick='#b5584d';
+ const palettes=[['#497baf','#9dd5dc','#ffebaf'],['#171933','#61477a','#ed8b74'],['#513879','#fb887a','#ffe596'],['#2986ac','#8edbdf','#ffe596'],['#62498a','#df7d72','#ffda9d']];
+ sky(palettes[night?1:({0:0,3:3,4:2,6:0,7:4,8:3,9:2,12:3}[m]||0)],85);
+ const sun=[317,311,220,218,291,230,313,317,222,270,233,319,306][m];
+ for(let i=0;i<4;i++)d('#ffdc8a15',sun,29,25-i*3);
+ d(night?'#ffebbb':'#fff4c0',sun,29,night?9:13);
+ for(let i=0;i<55;i++)mist(r()*540,21+r()*37,r()*35+5,'#fff4ce60');
+ if(night)for(let i=0;i<120;i++)b('#fff6cd',r()*540,r()*48);
+ ridge(night?'#76517c':'#809bb0',59,21,2);ridge(night?'#503d64':'#557d87',68,16,1);
+ function city(y){
+ for(let x=0;x<540;){
+ let w=8+Math.floor(r()*16),h=8+Math.floor(r()*39);
+ b(night?'#39375a':'#50718a',x,y-h,w-1,h);
+ b('#f1a57c',x,y-h,2,h);
+ for(let i=3;i<w-2;i+=4)for(let j=4;j<h;j+=5)b(r()<.43?lit:'#21253e55',x+i,y-h+j,2,2);
+ x+=w
+ }}
+ if([1,5,8,10].includes(m))city(86);
+ b(night?'#42344b':'#a8726b',0,89,540,49);
+ for(let i=0;i<620;i++)b(i%2?'#ffce871a':'#1d153626',r()*540,90+r()*48,2+r()*19);
+ for(let i=0;i<6;i++)b('#271d392e',0,94+i*8,540);
+ function tree(x,y,h,pink=false){
+ const c=pink?['#9b415b','#e37583','#ffad9e','#ffdbad']:night?['#162338','#223552','#395064','#596171']:['#153c4a','#226052','#538355','#99ad59'];
+ b('#472a40',x-3,y-h,6,h);b('#a85b4b',x-2,y-h,2,h);
+ for(let j=-1;j<2;j++)l('#533049',x,y-14,x+j*13,y-h,3);
+ for(let i=0;i<24;i++){
+ let a=i*2.4,xx=x+Math.cos(a)*h*.44*r(),yy=y-h+Math.sin(a)*h*.32*r(),q=Math.floor(h*(.2+r()*.16));
+ d(c[0],xx,yy,q);d(c[1],xx,yy-3,q-1);d(c[2],xx-2,yy-6,q-3);d(c[3],xx-3,yy-8,2)
+ }}
+ function windowPane(x,y,w,h){
+ b(dark,x,y,w,h);b(night?lit:'#75a7b8',x+2,y+2,w-4,h-4);b('#ffe3a688',x+2,y+2,w-4,4);
+ b(wood,x+w/2,y,2,h);b(wood,x,y+8,w,2);b('#f7be8b',x-1,y+h,w+2,2)
+ }
+ function house(x,y,w,h,c){
+ b(dark,x,y,w,h);b(c,x+2,y+2,w-4,h-2);
+ for(let i=0;i<14;i++){b(i%3?'#533447':'#784252',x+10-i,y-14+i,w-20+i*2,2)}
+ b('#ffaf74',x-6,y,w+12,2);
+ for(let i=5;i<w-12;i+=18)for(let j=6;j<h-16;j+=22)windowPane(x+i,y+j,13,15);
+ b(dark,x+w/2-7,y+h-22,14,22);b('#542f3d',x+w/2-5,y+h-20,10,20);b(lit,x+w/2+2,y+h-10,2,2)
+ }
+ function lights(y,depth){
+ for(let x=0;x<540;x++){
+ let Y=y+depth*Math.sin(Math.PI*(x-180)/180);
+ b(dark,x,Y,1,2);
+ if(x%12===6){d('#ffb14820',x,Y+4,6);b(x%24===6?'#fff8ba':'#ff997a',x-1,Y+2,3,4)}
+ }}
+ function roof(x,y,w){
+ for(let i=0;i<20;i++)b(i<3||i>16?'#ffdaa1':'#c26a51',x-i*w/40,y+i,i*w/20+1,1);
+ for(let i=0;i<15;i++)b('#f4b080',x-i*w/40,y+i+5,i*w/20+1);
+ }
+ if(m===0||m===3){
+ const college=m===3;
+ b('#5a865d',0,78,540,18);
+ for(let x=0;x<540;x+=10)d('#386655',x,84,6+r()*5|0);
+ const x=college?270:245;
+ b('#733a46',x-119,43,238,46);b(college?'#bf6750':'#f4c58f',x-116,46,232,42);
+ for(let j=0;j<2;j++)for(let i=0;i<14;i++)windowPane(x-110+16*i,49+19*j,12,13);
+ b('#422b40',x-122,40,244,5);b('#fad288',x-122,38,244,2);
+ if(college){
+ b('#8b4b44',x-42,41,84,49);b(dark,x-32,43,64,46);
+ b('#d88154',x-11,14,22,22);d('#a35649',x,14,10);b('#ffdc90',x-1,1,2,7);
+ for(let i=-2;i<=2;i++){b('#ffebbd',x+i*17-4,40,8,49);b('#d49a77',x+i*17,40,3,49);b('#fff2c8',x+i*17-6,40,12,5)}
+ roof(x,21,111);
+ for(let j=0;j<5;j++)b(j%2?'#9f6462':'#ffda9c',x-49-j*3,87+j*2,98+j*6,2)
+ }else{
+ b('#a54845',x-16,22,32,66);b(dark,x-19,19,38,5);b(dark,x-10,65,20,23);
+ d(dark,x,36,11);d('#fff1cd',x,36,9);l(dark,x,36,x,29);l(dark,x,36,x+5,39);
+ b('#48495a',x-34,57,67,5);b('#f88d59',x-34,56,67,2);
+ }
+ for(let X of [23,87,167,373,453,517])tree(X,95,42+r()*16|0,true);
+ for(let X of [204,336])tree(X,94,34,college);
+ for(let i=0;i<190;i++)b('#ffccac',r()*540,97+r()*40,2,1)
+ }else if(m===1||m===5||m===6){
+ const lib=m===1,own=m===6;
+ for(let x=0;x<=540;x+=54){b(dark,x-2,0,5,90);b('#e9a65b',x,0,1,90)}
+ b(dark,0,65,540,4);b('#623849',0,84,540,7);b(dark,0,0,540,8);
+ for(let x=0;x<540;x+=42){
+ if(x>185&&x<333)continue;
+ if(lib||own){
+ b('#391f35',x,7,42,83);
+ for(let j=0;j<4;j++){
+ for(let k=0;k<8;k++){let h=7+r()*9;b(['#b25351','#ca8e59','#618787','#583653'][r()*4|0],x+3+k*4.5,26+j*20-h,4,h);b(cream,x+3+k*4.5,23+j*20,3)}
+ b('#91504b',x,26+j*20,42,3);b('#d17f52',x,26+j*20,42)
+ }}}
+ for(let x=10;x<540;x+=82){
+ b(dark,x,6,2,13);d('#ffbf4915',x,22,17);d('#ffe198',x,21,4);
+ for(let j=0;j<6;j++)b('#6d4745',x-3-j,14+j,7+2*j);
+ }
+ if(own){
+ b('#664052',206,30,99,43);b('#fff2cf',208,32,95,39);
+ for(let i=0;i<13;i++)b(['#f3b245','#f07e71','#86c6bb'][i%3],212+13*(i%7),36+11*(i%3),9,8);
+ for(let i=0;i<4;i++)l('#267578',266+i*7,64-i*4,273+i*7,60-i*4,2)
+ }
+ for(let x of [14,124,316,429]){
+ b(dark,x,89,98,5);b('#ffad67',x,88,98,2);b(dark,x+5,93,6,21);b(dark,x+87,93,6,21);
+ if(lib){for(let i=0;i<6;i++)b(i%2?cream:'#b8544f',x+25+i%3,85-i*3,23,3)}
+ else{b(dark,x+21,60,38,24);b('#587595',x+23,62,34,19);b(dark,x+38,83,4,6);for(let i=0;i<4;i++)b('#a5eee0',x+25,65+i*4,9+r()*18,1)}
+ }
+ }else if(m===4||m===7){
+ for(let x=0;x<540;x+=67)house(x,51-(x%5)*3,64,40+(x%5)*3,x%2?'#b56850':'#e5a563');
+ if(m===4){
+ b('#6f3842',182,20,176,73);b('#e4955d',186,23,168,65);
+ for(let i=0;i<7;i++)windowPane(191+i*23,46,21,35);
+ for(let i=0;i<20;i++){b(i%2?cream:'#c34747',180+i*9,30,9,13);d(i%2?cream:'#c34747',184+i*9,43,4)}
+ b(dark,257,48,26,45);b('#ffbd61',260,50,20,40);
+ }else{house(227,44,86,48,'#c67a5c');lights(21,10)}
+ for(let x of [25,120,198,346,440,510])tree(x,96,42,m===7);
+ }else if(m===8){
+ b('#77677d',0,69,540,23);b('#f9bb75',0,80,540,2);
+ for(let i=0;i<50;i++)b(cream,i*11,84,5,2);
+ for(let i=0;i<=540;i+=90){b(dark,i-3,0,6,94);l('#303853',i,3,i+32,28,2);l('#303853',i,3,i-32,28,2)}
+ b(dark,0,0,540,9);b(dark,0,88,540,5);b(dark,0,57,540,2);
+ }else if(m===10){
+ b('#252139',0,80,540,15);
+ for(let i=0;i<540;i+=12)b('#231c37',i,68,3,18);
+ b('#ec996a',0,68,540,2);lights(10,18);
+ for(let x of [68,149,350,433])tree(x,99,33);
+ }else{
+ if(m===12){
+ b('#327995',0,68,540,70);
+ for(let i=0;i<600;i++)b(i%2?'#98dedc':'#fff1be',r()*540,69+r()*65,2+r()*9);
+ b('#683a43',176,96,188,42);for(let j=0;j<8;j++)b('#cf845c',176,96+j*6,188,5);
+ for(let x of [183,213,327,357]){b(dark,x,79,6,27);b('#eead69',x,79,6,3)}
+ }else{
+ b('#528062',0,81,540,57);
+ for(let j=0;j<950;j++)b(j%7?'#9ab46b':'#ffbd9a',r()*540,82+r()*56,2,2);
+ for(let x of [22,90,151,192,348,389,450,518])tree(x,93,40+r()*16|0,m===9);
+ if(m===9){
+ for(let j=0;j<48;j++)b('#ffdec4',239-j,90+j,62+j*2);
+ for(let j=0;j<125;j++){
+ let a=Math.PI*j/124,x=270+49*Math.cos(a),y=77-54*Math.sin(a);
+ if(j<20||j>104){x=j<20?319:221;y=98-(j%20)*1.8}
+ else{a=(j-20)*Math.PI/84;x=270+49*Math.cos(a);y=68-43*Math.sin(a)}
+ d('#396256',x,y,6);d(['#ffe6bf','#fda1ac','#ffe9e1'][j%3],x+r()*7-4,y+r()*6-3,3)
+ }
+ }else if(m===2){
+ for(let i=0;i<2;i++)l('#493049',227,47,204+i*46,91,3);
+ for(let k=0;k<36;k++)d('#ffd48d',227+32*Math.cos(k*.175),47+32*Math.sin(k*.175),1)
+ }
+ if(m!==9)lights(9,9)
+ }}
+ })
+}
+function illustrate(t){
+ const m=memory(),{box:b,disk:d,line:l,g,star}=pen, edge='#211e35';
+ g.drawImage(scene,0,0);
+ if(m===2){
+ for(let j=0;j<10;j++){
+ let a=j*Math.PI/5+t/4500,x=227+32*Math.cos(a),y=47+32*Math.sin(a);
+ l('#814252',227,47,x,y);b(edge,x-4,y,9,8);b(j%2?teal:'#ff7367',x-3,y+1,7,6);b(cream,x-2,y+2,5,2)
+ }
+ d('#fff1ae',227,47,4)
+ }
+ if(m===8){
+ let x=(t*.023+302)%690-70,y=40-Math.sin(x/140)*11;
+ b('#fff9dd',x-43,y,49,6);b('#44729e',x-41,y+5,44,2);d('#ffe8cf',x+5,y+3,2);
+ l('#ce5343',x-44,y-10,x-38,y,5);l('#fff9dd',x-26,y+1,x-34,y-8,4);
+ for(let j=0;j<9;j++)b('#365776',x-j*4,y+1,2,2);
+ l('#fff7d9',x-13,y+4,x-28,y+14,5)
+ }
+ if(m===12){
+ for(let i=0;i<4;i++){
+ let x=(i*135+198+t*.008)%540,y=36+Math.sin(t/1250+i)*4+i%2*10;
+ d('#73384e',x,y,15);d(i%2?'#df4c53':'#e7843c',x,y,14);
+ for(let j=-13;j<=13;j++)b(cream,x-5+Math.abs(j)*.22,y+j,11-Math.abs(j)*.44);
+ b(edge,x-4,y+14,9,1);b(edge,x-4,y+18,9,5);b('#c47b47',x-3,y+19,7,3)
+ }}
+ const clothes=['#218887','#c25258','#9b5592','#436aa2','#ce7b3d','#5b916c'];
+ function person(x,y,f,c,role='guest',k=0){
+ const me=role==='me',partner=role==='partner',old=m>10,teen=m<3,formal=m===9,main=me||partner,bride=formal&&f&&main;
+ const scale=main?(teen?.94:m<5?1.07:1.15):.84;
+ g.save();g.translate(x,y);g.scale(scale,scale);
+ let Y=Math.round(Math.sin(t/480+k)),hair=old?(k%2?'#a09193':'#ded2bf'):['#402739','#693742','#35273d','#ae6339','#412637','#763636'][k%6],skin=['#ffd19a','#e99e77','#99553e','#ffc493','#c47b4b','#f7b37e'][k%6];
+ const a=(color,X,y,w=1,h=1)=>b(color,X,Y+y,w,h);
+ b('#23172c66',-14,-1,29,3);
+ const hoodie=teen||m===3||m===6;
+ if(formal&&main)c=bride?'#fff3d9':'#272a47';
+ if(m===5&&me)c='#334465';
+ if(old&&me)c=path[5]?'#c86243':'#347d76';
+ for(let j of [-1,1]){
+ let X=j===1?1:-8;
+ b(edge,X,-15,7,15);b(hoodie?'#42628a':'#48435c',X+1,-14,5,10+Y);
+ b(edge,X+(j===-1?-1:0),-4,8,4);b('#fff2ce',X,-3,6,2)
+ }
+ if(teen||m===3){a(edge,-14,-23,8,13);a('#c9533d',-13,-22,6,11)}
+ a(edge,-10,-26,20,16);a(c,-9,-25,18,14);
+ for(let j of [-1,1]){
+ let X=j*10;
+ a(edge,X-2,-24,5,12);a(c,X-1,-23,3,8);a(skin,X-1,-15,3,3);
+ if(hoodie){a('#f7ecce',j*3,-24,1,5);a('#ffffff55',X-1,-18,3,1)}
+ }
+ if(hoodie){a('#17142c44',-6,-16,12,4);a('#ffffff66',-5,-16,10,1)}
+ if(m===0||m===3){for(let i of [-8,6])a('#472f44',i,-25,2,11)}
+ if(m===3||m===1){
+ a(edge,-12,-18,14,8);a('#fff2c0',-11,-17,12,5);a('#b4524b',-11,-13,12,2);a(skin,-10,-15,3,3)
+ }
+ if(m===4){a('#2d4349',-7,-25,14,14);a(cream,1,-22,5,3);a('#6a998c',-5,-16,10,4)}
+ if(m===5||formal&&(!f||main)){
+ a('#fff3d7',-3,-25,7,11);a('#983d4a',-1,-23,3,9);
+ if(formal){a('#211727',-4,-24,9,3);a('#ffa085',5,-22,3,3)}
+ else{a('#4ec6d4',-6,-24,2,7);a('#fff0cd',-8,-18,6,6);a('#327389',-7,-17,4,2)}
+ }
+ if(bride){for(let i=0;i<22;i++)a('#fff5df',-8-i*.27,-24+i,16+i*.54);a('#ffb898',-10,-17,20,2);d('#568462',-7,Y-14,5);d('#ff9896',-5,Y-15,3);d(cream,-10,Y-15,3)}
+ if(f){a(edge,-12,-40,24,15);a(hair,-11,-39,22,13);if(!old){d(edge,10,Y-43,5);d(hair,10,Y-43,4)}}
+ a(edge,-11,-41,22,14);a(edge,-8,-45,16,20);a(hair,-10,-40,20,12);a(hair,-7,-44,14,7);
+ a(skin,-9,-37,18,9);a(skin,-7,-28,14,3);a(hair,-9,-39,7,6);a(hair,-3,-39,7,4);a(hair,7,-39,3,7);
+ a('#ffffff45',-6,-42,8,1);
+ for(let j of [-1,1]){a(edge,j*4-1,-33,2,(t+k*387)%3500<120?1:3);a('#dc7964',j*6-1,-30,2);if(old){a('#594558',j*4-3,-35,7);a('#594558',j*4-3,-30,7);a('#594558',j*7,-35,1,6)}}
+ if(old)a('#594558',-1,-34,3);
+ a('#933e45',-2,-28,4,1);a('#933e45',2,-29);
+ if((teen&&!f)||m===4||m===12){a(edge,-10,-45,20,6);a(m===12?cream:c,-9,-44,18,6);a(edge,-13,-39,24,2)}
+ if(m===3&&me){a('#fff0d2',3,-23,5,2);a('#fff0d2',3,-21,2,3);a('#fff0d2',3,-18,5,2)}
+ if(bride){a('#fff7de',-10,-45,20,3);a('#fff7debb',9,-43,4,23);a('#ff887a',-8,-44,4,4)}
+ if(m===6&&me){a(edge,-7,-20,17,10);a('#909db5',-6,-19,15,9);a('#f8edde',0,-16,3,3)}
+ g.restore()
+ }
+ const pair=[2,6,9,11,12].includes(m)&&!path[4];
+ if([0,3,4,5,7,9,10,11].includes(m)){
+ for(let j=0;j<6;j++)person([189,217,320,349,148,392][j],101+(j%2)*5,j%2,clothes[j],'guest',j+1)
+ }
+ person(pair?289:270,114,hero===1,hero?'#b24b57':'#258886','me',0);
+ if(pair)person(251,114,!hero,m===6?'#6176a9':'#af5865','partner',3);
+ if(m===8||m===12){
+ let x=m===8?245:316;b(edge,x-4,87,8,13);b(cream,x-2,89,4,8);b(edge,x-9,95,18,20);b('#bd5948',x-7,97,14,15);b(gold,x-4,97,2,15);b(cream,x,101,5,4)
+ }
+ if(m===1){
+ b(edge,217,98,103,6);b('#cc8253',216,98,104,3);b(edge,224,103,5,20);b(edge,309,103,5,20);
+ l(edge,233,96,233,74,3);l(edge,233,74,245,70,2);d('#ffcc5822',245,83,18);d(cream,245,78,4);b('#356360',237,70,16,7);
+ for(let i=0;i<4;i++)b(i%2?cream:'#d25d47',289+i%2,94-i*4,20,4)
+ }
+ if(m===11||m===10){
+ for(let x of [178,310]){b(edge,x+8,103,6,19);b(edge,x+42,103,6,19);b('#f2aa7e',x,100,56,9);b('#fff2c9',x,100,56,3);
+ for(let j=0;j<4;j++){b('#9f4753',x+6+j*12,93,6,7);b(cream,x+6+j*12,93,6,2)}}
+ }
+ if(m===9||m===11||m===0||m===3)for(let j=0;j<54;j++){
+ let x=(j*39+Math.cos(t/830+j)*6+540)%540,y=(t*.014+j*27)%133;
+ b(j%2?'#ffcfcc':'#ffdc92',x,y,2,2)
+ }
+ if(m===9||m===2){let y=44+Math.round(Math.sin(t/500)*2);b('#ff6081',264,y,5,3);b('#ff6081',271,y,5,3);for(let i=0;i<6;i++)b('#ff6081',264+i,y+3+i,12-2*i)}
+ if([1,2,5,10,11].includes(m))for(let j=0;j<24;j++)if(Math.sin(t/430+j)>.32)star(j*23,12+j*17%29,cream)
+}
+
 update();
 return {draw}
 })();
