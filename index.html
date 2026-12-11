@@ -330,7 +330,7 @@ footer .actions{margin:0}
 .panorama{overflow:hidden;position:relative;isolation:isolate}
 .world{width:max(100%,880px);position:relative;left:50%;transform:translateX(-50%)}
 .world canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
-.world button{position:absolute}
+
 @media(max-width:970px){.shelf{column-gap:4%}.article{gap:16px}.article p{font-size:14px}#volume{width:61px}}
 @media(max-width:760px){.shelf{grid-template-columns:1fr;gap:24px}.article canvas{width:22%;max-width:90px}.shelfhead{margin-bottom:26px}.shelfhead a{font-size:14px}#writing{padding-block:36px 44px}.switches{gap:12px}.brand img,.night .brand img{width:32px}header:has(#deck:not([hidden])) .brand{font-size:0;gap:0}.world{width:810px}#deck input{width:65px}.flow figcaption{margin-top:4px}.flow{margin-bottom:0}.article h3{font-size:19px}.article p{font-size:14px}.article small{font-size:11px}footer.wrap{padding-block:22px}}
 @media(max-width:380px){.shelfhead a{font-size:12px}.shelfhead h2{font-size:34px}.article{gap:14px}.article canvas{width:21%}.world{width:754px}}
@@ -346,15 +346,11 @@ footer .actions{margin:0}
 .controls button:hover{background:#ffe8bb}
 .controls button:active{transform:translateY(3px);box-shadow:0 1px #a76351}
 .choices{display:flex;gap:12px}
-#king,#helper,#luna{top:29%;height:53%;width:12%;left:44%;border:0;background:none;touch-action:manipulation}
-#helper{left:55.5%;width:7%;top:43%;height:32%}
-#luna{left:32%;top:5%;width:9%;height:32%}
-#king:hover,#helper:hover,#luna:hover{box-shadow:inset 0 -3px #ffe2a8}
 #coffee{cursor:pointer;touch-action:manipulation}
-@media(max-width:680px){.controls{flex-wrap:wrap;justify-content:center;text-align:center;gap:12px;padding:14px 0 18px}.controls>div:first-child{width:100%}.controls p{font-size:15px;min-height:2.7em;display:grid;align-items:center}.controls button{font-size:15px;padding:11px 18px}.controls small{font-size:11px}.cafe .world{width:760px}.court .world{width:760px}}
+@media(max-width:680px){.controls{flex-wrap:wrap;justify-content:center;text-align:center;gap:12px;padding:14px 0 18px}.controls>div:first-child{width:100%}.controls p{font-size:15px;min-height:2.7em;display:grid;align-items:center}.controls button{font-size:15px;padding:11px 18px}.controls small{font-size:11px}}
 @media(max-width:360px){.panorama .world{width:692px}}
 .night .controls button:hover,.controls button:hover{color:#322234}
-.controls [hidden],.court [hidden]{display:none}
+.controls [hidden],#life [hidden]{display:none}
 .controls>div:first-child{min-width:0}
 .controls small{white-space:pre-wrap}
 @media(min-width:681px){.controls>div:first-child{min-height:74px;display:flex;justify-content:center;flex-direction:column}.controls{padding-block:10px}}
@@ -370,6 +366,49 @@ footer .actions{margin:0}
 #courier .controls small{font-size:15px}
 @media(max-width:680px){#coffee{height:235px}#courier .controls p{font-size:14px}#courier .controls{gap:10px}.hud{padding:7px 4%;letter-spacing:0}}
 
+</style>
+<style>
+#life{background:#212132;color:#fff1d8;scroll-margin-top:12px}
+#life .world{width:clamp(730px,100%,1720px)}
+#station{background:#283554}
+.lifePanel{width:min(90%,825px);margin:auto;padding:24px 0 20px;text-align:center}
+.lifeTop,.lifeMeta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lifeTop{min-height:30px;padding-bottom:10px;text-transform:uppercase;letter-spacing:1px;color:#ffc78d;font:700 13px/1.4 var(--mono)}
+.lifePanel h2{font-size:clamp(30px,4vw,48px);text-wrap:balance;color:#fff1d8}
+.lifePanel p{color:#e4dfed;font:400 17px/1.5 DM,sans-serif;margin:10px auto 20px;max-width:660px;text-wrap:pretty}
+.lifePanel button{color:#ffdaab;text-underline-offset:4px;font:600 15px DM,sans-serif;min-height:38px;touch-action:manipulation}
+.lifePanel button:hover{color:white}
+.lifePanel button:focus-visible{outline:3px solid #fff4d8;outline-offset:4px}
+#lifeChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:655px;margin:auto}
+#lifeChoices button{padding:14px 12px;background:#ffce97;color:#2e2132;font-weight:700;font-size:16px;box-shadow:0 4px #a66249;text-decoration:none;border-radius:4px;text-wrap:balance}
+#lifeChoices button+button{background:#afdfd3;box-shadow:0 4px #518583}
+#lifeChoices button:hover{filter:brightness(1.1);transform:translateY(-2px)}
+#lifeChoices button:active{transform:translateY(2px)}
+#life #keepsake{font:italic 500 clamp(21px,2.3vw,28px)/1.28 News,serif;color:#ffd298;max-width:590px;text-wrap:balance}
+.lifeMeta{font:600 13px var(--mono);margin-top:17px;color:#c5bfda;min-height:36px}
+#lifeStage:only-child{margin:auto}
+#life[data-intro] .lifeMeta,#life[data-intro] .lifeTop{justify-content:center}
+#life[data-intro] .lifeMeta{min-height:20px}
+#life:not([data-intro]) .lifeTop{border-bottom:1px solid #ffffff29;margin-bottom:18px}
+#life:not([data-intro]) .lifePanel h2{font-size:clamp(27px,3vw,39px)}
+#life[data-final] .lifePanel{text-align:center}
+#about .about{align-items:start}
+#about .read{line-height:1.65;text-align:left}
+#my-story h3{line-height:1.18}
+#my-story p{margin-bottom:16px}
+@media(max-width:620px){
+ #life .world{width:740px}
+ .lifePanel{padding:14px 0 12px}
+ .lifePanel p{font-size:15px}
+ #lifeChoices{gap:11px}
+ #lifeChoices button{padding:12px 8px;font-size:15px}
+ .lifeTop,.lifeMeta{font-size:12px}
+ .lifeTop{letter-spacing:0}
+ .lifeMeta{margin-top:11px}
+ .lifePanel button{min-height:44px}
+}
+@media(max-width:370px){.switches{gap:8px}#deck input{width:50px}.lifeTop{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#lifeChoices button{transition:none}}
 </style>
 
 <link rel="stylesheet" href="trymydays.css">
@@ -664,13 +703,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="sky"><header class="wrap"><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOSAxNSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjMmIyOTQwIiBkPSJNMSAwSDE4VjFIMTlWMTRIMThWMTVIMVYxNEgwVjFIMVoiLz48cGF0aCBmaWxsPSIjZmZjNjk4IiBkPSJNMiAxMlY1SDNWM0g0VjJIOFYzSDlWMTJIN1Y5SDRWMTJaTTQgN0g3VjRINVY1SDRaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSIjZmZmMGQyIiBkPSJNMTAgMTJWMkgxNlYzSDE3VjhIMTZWOUgxMlYxMlpNMTIgN0gxNVY0SDEyWiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+Cg==" alt="">Aiden Park</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="switches"><button id="theme" type="button" aria-label="Switch to daylight" title="Switch to daylight"><span aria-hidden="true">☼</span> Day</button><button id="sound" aria-pressed="false"><i aria-hidden="true"></i>Music off</button><label id="deck" hidden><span class="sr">Volume</span><input type="range" min="0" max="100" value="24" id="volume"></label></div></header></div>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="switches"><button id="theme" type="button" aria-label="Switch to daylight" title="Switch to daylight"><span aria-hidden="true">☼</span> Day</button><button id="sound" aria-pressed="true"><i aria-hidden="true"></i>Music on</button><label id="deck"><span class="sr">Volume</span><input type="range" min="0" max="100" value="10" id="volume"></label></div></header></div>
 <main id="main">
 <div class="cover"><div class="skyart" aria-hidden="true"></div><section class="hero wrap">
 <div class="intro">
 <div class="eyebrow"><svg width="16" height="19" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 18C6 15 1 11 1 8a7 7 0 1 1 14 0c0 3-5 7-7 10Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg> Vancouver, BC</div>
 <h1>Hi, I’m <em>Aiden.<svg viewBox="0 0 250 20" aria-hidden="true"><path d="M3 15Q96 -3 242 8Q153 5 54 16"/></svg></em></h1>
-<p>I’m a Software Systems student at <strong>Simon Fraser University</strong>. I build web and mobile apps that give people a reason to connect. My favourite part comes after launch, when I can talk to users and figure out what’s worth fixing next.</p>
+<p>I’m a Software Systems student at <strong>Simon Fraser University</strong>. In Vancouver, I keep hearing the same question. <strong>How do you make friends when you’re new here?</strong> I build web and mobile apps that give people something to do together, like joining a game between classes.</p>
 <p>I’m looking for a <strong>Summer 2027 software engineering <span style="white-space:nowrap">co-op</span></strong> in backend, full-stack, or mobile development.</p>
 <div class="actions"><a class="primary" href="#work">See my work <span aria-hidden="true">↓</span></a><a href="https://github.com/aidenplabs">GitHub</a><a href="https://www.linkedin.com/in/aiden-park-61287728b/">LinkedIn</a></div>
 </div>
@@ -692,8 +731,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </figure>
 <div><div class="eyebrow">01 / Live multiplayer web app</div>
 <h3>Still on Campus</h3>
-<p>Students kept telling me how hard it was to make friends at SFU. I built Still on Campus as a place to run into people between classes, even when you’re studying from home.</p>
-<p>It’s a shared, live version of our Burnaby campus. Pick an avatar, explore the map, chat or join a game. Some students told me they met alumni here and stayed in touch on LinkedIn.</p>
+<p>It’s easy to spend a whole day on campus without meeting anyone new. I built a pixel version of SFU’s Burnaby campus where students can run into each other, even from home.</p>
+<p>Pick an avatar, wander through Convocation Mall and invite someone to a game. It’s a little easier to say hello when you’re already doing something together. Some players told me they met alumni here and stayed in touch on LinkedIn.</p>
 <p>In the first week of tracking, <strong>129 distinct accounts</strong> visited. As I refined the games based on feedback, daily average session length rose from <strong>3 to over 7 minutes</strong>.</p>
 
 <div class="actions"><a href="https://still-on-campus.pages.dev/">Visit the campus</a><button class="read" data-open="campus-story" aria-label="Dev journal for Still on Campus">Dev journal</button></div></div>
@@ -704,8 +743,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <figcaption><button class="prev" aria-label="Previous screen">←</button><div aria-live="polite" id="caption"></div><button class="next" aria-label="Next screen">→</button></figcaption>
 </figure>
 <div><div class="eyebrow">02 / iOS social app</div><h3>TryMyDays</h3>
-<p>I’d save a vlog for later, then have to scrub through the whole video to figure out how to try the same routine. I built TryMyDays so a vlog could double as a plan.</p>
-<p>Find a day at UBC in the feed. Tap <strong>Try this Day</strong> to preview the steps and cost before you start. Record a few seconds at each stop and the app turns your clips into a vlog. Keep it private or share your version alongside the original.</p>
+<p>A friend’s morning run looks great on video. But where did they start, how long did it take, and could I try it this weekend? I built TryMyDays so a vlog could double as a plan.</p>
+<p>Tap <strong>Try this Day</strong> to see the stops and cost. Follow the routine at your own pace and film a few seconds at each step. The app stitches your clips into a vlog you can share alongside the original.</p>
+<p>I’m preparing for the <strong>iOS beta</strong>. I’m working on keeping playback fast while cutting the cost of processing and serving videos.</p>
 <div class="actions"><a href="https://trymydays.com/">TryMyDays</a><a href="https://www.tiktok.com/@trymydays">Watch on TikTok</a><button class="read" data-open="video-story" aria-label="Dev journal for TryMyDays">Dev journal</button></div></div>
 </article>
 <article class="small" id="preflight">
@@ -722,7 +762,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <article class="small" id="rush"><div class="proof game"><svg aria-hidden="true" class="sprite pad" viewBox="0 0 23 14" shape-rendering="crispEdges"><path fill="#202f3b" d="M10 0h4v1h-4zM9 1h1v1h-1zM13 1h1v1h-1zM4 2h15v1h-15zM3 3h1v1h-1zM19 3h1v1h-1zM2 4h1v1h-1zM20 4h1v1h-1zM2 5h1v1h-1zM6 5h2v1h-2zM20 5h1v1h-1zM1 6h1v1h-1zM6 6h2v1h-2zM21 6h1v1h-1zM1 7h1v1h-1zM4 7h6v1h-6zM21 7h1v1h-1zM1 8h1v1h-1zM6 8h2v1h-2zM21 8h1v1h-1zM1 9h1v1h-1zM6 9h2v1h-2zM21 9h1v1h-1zM0 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM7 11h9v1h-9zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM16 12h1v1h-1zM22 12h1v1h-1zM1 13h5v1h-5zM17 13h5v1h-5z"/><path fill="#fff7e3" d="M10 1h1v1h-1zM4 3h14v1h-14zM3 4h16v1h-16zM3 5h3v1h-3zM8 5h8v1h-8zM18 5h1v1h-1zM2 6h4v1h-4zM8 6h8v1h-8zM18 6h2v1h-2zM2 7h2v1h-2zM10 7h3v1h-3zM15 7h4v1h-4zM2 8h4v1h-4zM8 8h5v1h-5zM15 8h4v1h-4zM4 9h2v1h-2zM8 9h2v1h-2zM12 9h6v1h-6zM3 10h5v1h-5zM9 10h6v1h-6zM17 10h3v1h-3zM3 11h2v1h-2zM18 11h2v1h-2z"/><path fill="#d6cbb0" d="M11 1h2v1h-2zM18 3h1v1h-1zM19 4h1v1h-1zM19 5h1v1h-1zM20 6h1v1h-1zM19 7h2v1h-2zM19 8h2v1h-2zM2 9h2v1h-2zM18 9h3v1h-3zM1 10h2v1h-2zM8 10h1v1h-1zM15 10h2v1h-2zM20 10h2v1h-2zM1 11h2v1h-2zM5 11h2v1h-2zM16 11h2v1h-2zM20 11h2v1h-2zM1 12h5v1h-5zM17 12h5v1h-5z"/><path fill="#a83c32" d="M16 5h2v1h-2z"/><path fill="#cb6841" d="M16 6h2v1h-2z"/><path fill="#76abbe" d="M13 7h2v1h-2z"/><path fill="#43586a" d="M13 8h2v1h-2z"/><path fill="#a2b2ae" d="M10 9h2v1h-2z"/></svg><button id="game" type="button">Try a round</button><small aria-live="polite" id="result">A browser mini-game</small></div>
 <div><div class="eyebrow">05 / Team project</div><h3>Reaction Rush</h3><p>Amraj Koonar and I wanted to see how a simple reflex test would work when friends played from separate computers. We built a desktop game where everyone waits for the same signal and races to click first.</p>
 <p>Try the solo version here. Wait for green, then tap as fast as you can. Tap too early and you’re out.</p>
-<div class="actions"><a href="https://www.youtube.com/watch?v=2MjNeODf68w">Game demo</a><a href="https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush">Team repo</a><button class="read" data-open="rush-story" aria-label="Dev journal for Reaction Rush">Dev journal</button></div></div></article>
+<div class="actions"><a href="https://www.youtube.com/watch?v=2MjNeODf68w">Game demo</a><button class="read" data-open="rush-story" aria-label="Dev journal for Reaction Rush">Dev journal</button></div></div></article>
 </section>
 <section id="courier" class="panorama cafe" aria-label="Cold Brew Express, a mini drone game">
 <div class="flightpath"><canvas id="coffee" width="500" height="140" tabindex="0" aria-label="Fly the coffee drone" aria-describedby="flightHelp"></canvas>
@@ -734,14 +774,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a class="article" href="https://medium.com/@rjsdn9911/more-than-small-talk-what-i-learned-at-sfu-gdsc-networking-night-886c1d278145"><canvas width="66" height="74" aria-hidden="true"></canvas><div><small>SFU</small><h3>More than small talk</h3><p>Conversations with mentors at SFU’s developer networking night.</p></div></a>
 <a class="article" href="https://medium.com/@rjsdn9911/cybersecurity-mindset-with-meetup-061b1135bcde"><canvas width="66" height="74" aria-hidden="true"></canvas><div><small>Security</small><h3>My first solo Hack The Box solve</h3><p>How an SFU meetup changed the way I approach a problem.</p></div></a>
 </div></section>
-<section id="joseon" class="panorama court" aria-label="From rags to royalty, a playable Joseon story"><div class="world"><canvas id="palace" width="540" height="138" aria-hidden="true"></canvas>
-<button id="king" aria-label="Advance the story"></button><button id="helper" hidden aria-label="Ask the AI assistant"></button><button id="luna" aria-label="Change the moon" title="Change the moon"></button></div>
-<div class="controls"><div><small id="chapter"></small><p id="royalMsg" role="status"></p></div><div class="choices"><button id="compile"></button><button hidden id="remix">Fireworks</button></div></div></section>
+<section id="life" class="panorama" aria-labelledby="life-title">
+<div class="world"><canvas id="station" width="540" height="138" aria-hidden="true"></canvas></div>
+<div class="lifePanel">
+<div class="lifeTop"><span id="lifeStage"></span><button id="backLife" hidden>← Back</button></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="life-title"></h2><p id="lifeText"></p><p id="keepsake" hidden></p></div>
+<div id="lifeChoices"><button></button><button></button></div>
+<div class="lifeMeta"><span id="collected"></span><button id="restartLife" hidden>Start over</button></div>
+</div></section>
 <section id="about"><div class="wrap"><div class="heading"><h2>About me</h2></div>
-<div class="about"><div><div class="army" aria-hidden="true"><svg aria-hidden="true" class="sprite soldier" viewBox="0 0 23 22" shape-rendering="crispEdges"><path fill="#202f3b" d="M7 0h8v1h-8zM5 1h2v1h-2zM15 1h2v1h-2zM4 2h1v1h-1zM17 2h1v1h-1zM3 3h1v1h-1zM18 3h1v1h-1zM3 4h1v1h-1zM18 4h1v1h-1zM2 5h2v1h-2zM18 5h2v1h-2zM2 6h1v1h-1zM19 6h1v1h-1zM2 7h18v1h-18zM3 8h2v1h-2zM17 8h2v1h-2zM3 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM17 9h2v1h-2zM3 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM18 10h1v1h-1zM3 11h2v1h-2zM9 11h2v1h-2zM17 11h2v1h-2zM4 12h2v1h-2zM16 12h2v1h-2zM6 13h3v1h-3zM13 13h3v1h-3zM4 14h2v1h-2zM9 14h4v1h-4zM17 14h2v1h-2zM3 15h1v1h-1zM18 15h1v1h-1zM3 16h1v1h-1zM7 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM4 18h3v1h-3zM15 18h3v1h-3zM6 19h1v1h-1zM10 19h2v1h-2zM15 19h1v1h-1zM5 20h2v1h-2zM9 20h4v1h-4zM15 20h2v1h-2zM5 21h5v1h-5zM12 21h5v1h-5z"/><path fill="#9fb569" d="M7 1h5v1h-5zM5 2h4v1h-4zM4 3h1v1h-1zM12 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM9 5h3v1h-3zM5 15h1v1h-1zM9 15h1v1h-1zM13 15h2v1h-2zM9 16h1v1h-1zM12 16h1v1h-1zM12 17h1v1h-1z"/><path fill="#648557" d="M12 1h3v1h-3zM9 2h5v1h-5zM15 2h1v1h-1zM5 3h4v1h-4zM14 3h3v1h-3zM4 4h2v1h-2zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM4 5h5v1h-5zM12 5h5v1h-5zM6 14h2v1h-2zM14 14h3v1h-3zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM4 16h3v1h-3zM10 16h2v1h-2zM15 16h3v1h-3zM6 17h1v1h-1zM9 17h3v1h-3zM15 17h1v1h-1zM7 18h2v1h-2zM13 18h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM7 20h2v1h-2zM13 20h2v1h-2z"/><path fill="#314e43" d="M14 2h1v1h-1zM16 2h1v1h-1zM9 3h3v1h-3zM17 3h1v1h-1zM6 4h2v1h-2zM16 4h2v1h-2zM17 5h1v1h-1zM3 6h16v1h-16zM8 14h1v1h-1zM13 14h1v1h-1zM7 15h1v1h-1zM10 15h2v1h-2zM16 15h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM9 18h4v1h-4zM8 19h1v1h-1zM13 19h1v1h-1z"/><path fill="#edaf77" d="M5 8h12v1h-12zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM4 10h3v1h-3zM8 10h5v1h-5zM14 10h4v1h-4zM7 11h2v1h-2zM11 11h2v1h-2zM15 11h2v1h-2zM6 12h10v1h-10zM9 13h4v1h-4zM4 17h2v1h-2zM16 17h2v1h-2z"/><path fill="#fff7e3" d="M5 9h2v1h-2zM9 9h3v1h-3zM14 9h1v1h-1z"/><path fill="#dc8f95" d="M5 11h2v1h-2zM13 11h2v1h-2z"/></svg><span></span><svg aria-hidden="true" class="sprite network" viewBox="0 0 21 18" shape-rendering="crispEdges"><path fill="#202f3b" d="M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM7 3h2v1h-2zM7 4h2v1h-2zM4 5h8v1h-8zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h8v1h-8zM7 9h2v1h-2zM2 10h15v1h-15zM2 11h1v1h-1zM16 11h1v1h-1zM0 12h6v1h-6zM13 12h6v1h-6zM0 13h1v1h-1zM5 13h1v1h-1zM13 13h1v1h-1zM18 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM13 14h1v1h-1zM18 14h1v1h-1zM0 15h6v1h-6zM13 15h6v1h-6zM2 16h2v1h-2zM15 16h2v1h-2zM1 17h1v1h-1zM4 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1z"/><path fill="#76abbe" d="M7 1h2v1h-2zM1 13h4v1h-4zM14 13h4v1h-4z"/><path fill="#b9e1d8" d="M7 2h2v1h-2zM1 14h4v1h-4zM14 14h4v1h-4z"/><path fill="#fff7e3" d="M5 6h6v1h-6zM5 7h1v1h-1zM10 7h1v1h-1z"/><path fill="#648557" d="M6 7h1v1h-1zM9 7h1v1h-1z"/><path fill="#9fb569" d="M7 7h2v1h-2z"/><path fill="#a2b2ae" d="M2 17h2v1h-2zM15 17h2v1h-2z"/></svg></div><h3>How I ended up in Vancouver</h3>
-<p>I served as a <strong>Telecommunications Network Specialist</strong> in the Republic of Korea Army. When our unit moved, I helped bring the phones and IP network back online, tracing cable faults and reconnecting equipment to network switches.</p>
-<p>I liked figuring out where a connection had broken. Was it the cable, the switch port, or something farther along the network? That curiosity led me to computer science and eventually brought me to Canada to study it.</p>
-<p>Now I’m working toward a BSc in Software Systems at SFU. I expect to graduate in spring 2028.</p></div>
+<div class="about"><div><div class="army" aria-hidden="true"><svg aria-hidden="true" class="sprite soldier" viewBox="0 0 23 22" shape-rendering="crispEdges"><path fill="#202f3b" d="M7 0h8v1h-8zM5 1h2v1h-2zM15 1h2v1h-2zM4 2h1v1h-1zM17 2h1v1h-1zM3 3h1v1h-1zM18 3h1v1h-1zM3 4h1v1h-1zM18 4h1v1h-1zM2 5h2v1h-2zM18 5h2v1h-2zM2 6h1v1h-1zM19 6h1v1h-1zM2 7h18v1h-18zM3 8h2v1h-2zM17 8h2v1h-2zM3 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM17 9h2v1h-2zM3 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM18 10h1v1h-1zM3 11h2v1h-2zM9 11h2v1h-2zM17 11h2v1h-2zM4 12h2v1h-2zM16 12h2v1h-2zM6 13h3v1h-3zM13 13h3v1h-3zM4 14h2v1h-2zM9 14h4v1h-4zM17 14h2v1h-2zM3 15h1v1h-1zM18 15h1v1h-1zM3 16h1v1h-1zM7 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM4 18h3v1h-3zM15 18h3v1h-3zM6 19h1v1h-1zM10 19h2v1h-2zM15 19h1v1h-1zM5 20h2v1h-2zM9 20h4v1h-4zM15 20h2v1h-2zM5 21h5v1h-5zM12 21h5v1h-5z"/><path fill="#9fb569" d="M7 1h5v1h-5zM5 2h4v1h-4zM4 3h1v1h-1zM12 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM9 5h3v1h-3zM5 15h1v1h-1zM9 15h1v1h-1zM13 15h2v1h-2zM9 16h1v1h-1zM12 16h1v1h-1zM12 17h1v1h-1z"/><path fill="#648557" d="M12 1h3v1h-3zM9 2h5v1h-5zM15 2h1v1h-1zM5 3h4v1h-4zM14 3h3v1h-3zM4 4h2v1h-2zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM4 5h5v1h-5zM12 5h5v1h-5zM6 14h2v1h-2zM14 14h3v1h-3zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM4 16h3v1h-3zM10 16h2v1h-2zM15 16h3v1h-3zM6 17h1v1h-1zM9 17h3v1h-3zM15 17h1v1h-1zM7 18h2v1h-2zM13 18h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM7 20h2v1h-2zM13 20h2v1h-2z"/><path fill="#314e43" d="M14 2h1v1h-1zM16 2h1v1h-1zM9 3h3v1h-3zM17 3h1v1h-1zM6 4h2v1h-2zM16 4h2v1h-2zM17 5h1v1h-1zM3 6h16v1h-16zM8 14h1v1h-1zM13 14h1v1h-1zM7 15h1v1h-1zM10 15h2v1h-2zM16 15h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM9 18h4v1h-4zM8 19h1v1h-1zM13 19h1v1h-1z"/><path fill="#edaf77" d="M5 8h12v1h-12zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM4 10h3v1h-3zM8 10h5v1h-5zM14 10h4v1h-4zM7 11h2v1h-2zM11 11h2v1h-2zM15 11h2v1h-2zM6 12h10v1h-10zM9 13h4v1h-4zM4 17h2v1h-2zM16 17h2v1h-2z"/><path fill="#fff7e3" d="M5 9h2v1h-2zM9 9h3v1h-3zM14 9h1v1h-1z"/><path fill="#dc8f95" d="M5 11h2v1h-2zM13 11h2v1h-2z"/></svg><span></span><svg aria-hidden="true" class="sprite network" viewBox="0 0 21 18" shape-rendering="crispEdges"><path fill="#202f3b" d="M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM7 3h2v1h-2zM7 4h2v1h-2zM4 5h8v1h-8zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h8v1h-8zM7 9h2v1h-2zM2 10h15v1h-15zM2 11h1v1h-1zM16 11h1v1h-1zM0 12h6v1h-6zM13 12h6v1h-6zM0 13h1v1h-1zM5 13h1v1h-1zM13 13h1v1h-1zM18 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM13 14h1v1h-1zM18 14h1v1h-1zM0 15h6v1h-6zM13 15h6v1h-6zM2 16h2v1h-2zM15 16h2v1h-2zM1 17h1v1h-1zM4 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1z"/><path fill="#76abbe" d="M7 1h2v1h-2zM1 13h4v1h-4zM14 13h4v1h-4z"/><path fill="#b9e1d8" d="M7 2h2v1h-2zM1 14h4v1h-4zM14 14h4v1h-4z"/><path fill="#fff7e3" d="M5 6h6v1h-6zM5 7h1v1h-1zM10 7h1v1h-1z"/><path fill="#648557" d="M6 7h1v1h-1zM9 7h1v1h-1z"/><path fill="#9fb569" d="M7 7h2v1h-2z"/><path fill="#a2b2ae" d="M2 17h2v1h-2zM15 17h2v1h-2z"/></svg></div><h3>How I ended up studying computer science</h3>
+<p>As a kid, I’d watch a queue of cars get through one green light only to stop at the next. I wanted to know what would happen if we changed the timing. That curiosity led me to study urban engineering in Korea.</p>
+<p>Later, as a <strong>Telecommunications Network Specialist</strong> in the Republic of Korea Army, I was asking a familiar question about a different kind of traffic. If a call couldn’t get through, where had it stopped?</p>
+<p>Today I study <strong>Software Systems at SFU</strong>. These days, I’m curious about what makes it easier for two strangers to start talking. I get to try out my ideas with other students on a virtual campus I built.</p>
+<button class="read" data-open="my-story">From Korea to SFU and what I build now</button></div>
 <aside><h3>Off the clock</h3>
 <div class="hobby"><svg aria-hidden="true" class="sprite bot" viewBox="0 0 20 18" shape-rendering="crispEdges"><path fill="#202f3b" d="M8 0h2v1h-2zM7 1h1v1h-1zM10 1h1v1h-1zM8 2h2v1h-2zM8 3h2v1h-2zM3 4h12v1h-12zM2 5h1v1h-1zM15 5h1v1h-1zM2 6h1v1h-1zM15 6h1v1h-1zM0 7h3v1h-3zM4 7h10v1h-10zM16 7h3v1h-3zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM7 8h4v1h-4zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h4v1h-4zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM0 10h3v1h-3zM4 10h10v1h-10zM15 10h3v1h-3zM2 11h1v1h-1zM15 11h1v1h-1zM2 12h1v1h-1zM15 12h1v1h-1zM3 13h12v1h-12zM6 14h1v1h-1zM11 14h1v1h-1zM4 15h2v1h-2zM12 15h2v1h-2zM3 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM3 17h12v1h-12z"/><path fill="#ffca61" d="M8 1h2v1h-2zM8 16h2v1h-2z"/><path fill="#fff7e3" d="M3 5h10v1h-10zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h3v1h-3zM11 12h3v1h-3zM6 15h6v1h-6z"/><path fill="#d6cbb0" d="M13 5h1v1h-1zM4 16h2v1h-2zM12 16h2v1h-2z"/><path fill="#a2b2ae" d="M14 5h1v1h-1zM14 6h1v1h-1zM14 7h2v1h-2zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1z"/><path fill="#76abbe" d="M4 6h10v1h-10zM1 8h1v1h-1zM16 8h1v1h-1zM1 9h1v1h-1zM16 9h1v1h-1zM4 11h10v1h-10zM7 14h4v1h-4z"/><path fill="#b9e1d8" d="M5 8h2v1h-2zM11 8h2v1h-2zM5 9h2v1h-2zM11 9h2v1h-2z"/><path fill="#cb6841" d="M6 12h5v1h-5zM7 16h1v1h-1zM10 16h1v1h-1z"/></svg><p><strong>Markets &amp; AI</strong><br>I follow stocks and economics. I can spend hours debating what AI will change next and how much of it is already priced in.</p></div>
 <div class="hobby"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OCAyOCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHBhdGggZmlsbD0iIzIzMzU0YiIgZD0iTTEgM2g5VjFoNHYyaDl2Mkgxem0zNCAwaDlWMWg0djJoOXYySDM1ek04IDZoOHY1aDVWOWgxNnYyaDVWNmg4djhoLTh2MmgtNXY1aC0zdjRIMjR2LTRoLTN2LTVoLTV2LTJIOHpNMTYgMTloM3Y2aC0zem0yMyAwaDN2NmgtM3oiLz4KPHBhdGggZmlsbD0iIzg0OWNhOSIgZD0iTTEwIDhoNHY0aC00em0zNCAwaDR2NGgtNHptLTIxIDNoMTJ2Mmg1djJIMTh2LTJoNXptMyA3aDZ2NWgtNnoiLz4KPHBhdGggZmlsbD0iI2Q1NWYzOCIgZD0iTTExIDloM3YyaC0zem0zMyAwaDN2MmgtM3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQgMTFoOXYxaC05em0zIDhoMnYyaC0yeiIvPjwvc3ZnPgo=" alt=""><p><strong>Flight practice</strong><br>I just picked up a mini drone. I’m learning to fly it and hoping to get certified.</p></div>
@@ -754,7 +800,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h4>Keeping both hits</h4><p>I gave the match a version number in SQLite. A move can only update the row if the version still matches the one it read. If someone else scored first, the server reads the latest state and retries the move against that version.</p>
 <h4>What the players see</h4><p>Both hits can now count. A Cloudflare Durable Object keeps the match together and sends the updated state over WebSockets to the people in that room.</p>
 <p>The distinction that mattered was between receiving a move and saving it. A move can be valid even when the scoreboard it started from is already out of date.</p></section><section tabindex="-1" id="campus1" class="entry"><div class="index">Note 2 of 3</div><h3>Giving strangers a reason to start talking</h3><p>Putting people on the same map still left them with an awkward first move. I wanted a player to be able to ask someone to join a game before they had to think of anything clever to say.</p><p>I used feedback from players to refine group activities like campus tag and snowball matches. As those updates rolled out, daily average session length went from <strong>about 3 minutes to over 7</strong>.</p><p>I also tracked whether new arrivals tried a game. In the first week of tracking, <strong>75 of 129 accounts</strong> played on their first visit. That gave me a better signal than counting connections, since a page refresh counts as another connection.</p></section><section tabindex="-1" id="campus2" class="entry"><div class="index">Note 3 of 3</div><h3>Skipping writes when nobody moves</h3><p>In a snowball match, an idle player can keep sending the same input. Saving it every time means the database does work even though nothing in the match has changed.</p><p>I added a check that skips the write when idle input is unchanged. Actual turns and throws still go through as they arrive. It let me cut unnecessary writes without making active players wait for a slower update cycle.</p></section></dialog>
-<dialog id="video-story" aria-labelledby="video-title"><form method="dialog"><button>Close ×</button></form><div class="eyebrow">Dev journal</div><h2 id="video-title">TryMyDays</h2><div class="contents"><button data-jump="video0">1. Why tapping Back stalled the video</button><button data-jump="video1">2. Getting the feed query under a millisecond</button><button data-jump="video2">3. Cutting empty database requests by 70%</button><button data-jump="video3">4. Picking up an upload after an app restart</button></div><section tabindex="-1" id="video0" class="entry"><div class="index">Note 1 of 4</div><h3>Why tapping Back stalled the video</h3><p>In the TryMyDays beta, you could open a vlog, look through its steps, then tap Back. The feed appeared right away, but the video sat still for more than a second. It was a clip you’d just watched.</p>
+<dialog id="video-story" aria-labelledby="video-title"><form method="dialog"><button>Close ×</button></form><div class="eyebrow">Dev journal</div><h2 id="video-title">TryMyDays</h2><div class="contents"><button data-jump="video0">1. Why tapping Back stalled the video</button><button data-jump="video1">2. Getting the feed query under a millisecond</button><button data-jump="video2">3. Cutting empty database requests by 70%</button><button data-jump="video3">4. Picking up an upload after an app restart</button></div><section tabindex="-1" id="video0" class="entry"><div class="index">Note 1 of 4</div><h3>Why tapping Back stalled the video</h3><p>In an early build of TryMyDays, you could open a vlog, look through its steps, then tap Back. The feed appeared right away, but the video sat still for more than a second. It was a clip you’d just watched.</p>
 <h4>Where the time went</h4><p>My first question was whether the app needed to preload more video. But that would cost data and memory. I traced the return trip from the Back tap to the first frame and looked at what the iOS player had to set up again.</p>
 <h4>A three-second window</h4><p>I separated swipe handling from video loading and kept the audio session alive for three seconds after leaving the screen. On a quick return, the player could reuse the session. If the user stayed away, it still shut down.</p>
 <p>On an iPhone, the wait fell from <strong>1.19–1.30 seconds to 294–404 milliseconds</strong>. Timing the whole trip showed me why loading more data wouldn’t have addressed the cost of starting the player again.</p>
@@ -772,7 +818,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h3>Following the disconnect</h3><p>The server used a lock to keep two threads from changing the player list at once. On the disconnect path it still held that lock while broadcasting the update. The broadcast could end up waiting for the same lock, leaving the match stuck.</p>
 <h3>Releasing the lock first</h3><p>I moved the broadcast outside the locked section. The server could finish changing the player list, release the lock, and then notify everyone else. The remaining players could finish their round.</p>
 <p>Now when I review a lock, I also follow the functions called while it’s held. That’s where the wait was hiding.</p>
-<a href="https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush/commit/5f3a65e0ac5e0bd93eea31bc46ca007b1cf2f0ef">See my fix on GitHub</a></dialog>
+</dialog>
+<dialog id="my-story" aria-labelledby="journey-title">
+<form method="dialog"><button>Close ×</button></form>
+<div class="eyebrow">About me</div>
+<h2 id="journey-title">A change of plans</h2>
+<p>I was partway through an urban engineering degree in Korea when I went into the army. I thought I’d go back to studying how people move through cities.</p>
+<h3>Following a cable</h3>
+<p>Every time our unit moved, we had to get the phones and IP network working again. When a phone stayed silent, I could follow its cable, check the patch panel and narrow the problem down to a switch port. Once the phone worked, I still wanted to know what happened beyond that switch.</p>
+<p>I started reading about networks and then about the computers on either end. What drew me to software was the chance to take a problem I’d noticed, build something myself and see if it helped.</p>
+<h3>The person who put Canada on my map</h3>
+<p>A fellow soldier in the same role was studying at UBC. He told me what it was like to study computer science and work in Canada. I’d been looking at schools, but that conversation made it feel possible to start over in another country.</p>
+<p>After a lot of thought, I left my program in Korea. I narrowed my choices to UBC and Simon Fraser University. I picked SFU because I wanted to get to know people who grew up here and learn about Canada through everyday life on campus.</p>
+<p>I started taking English seriously around the same time I was learning computing from scratch. I’m proud of the small milestones. These days I can ask someone what frustrated them about an app I made, follow up and come away with an idea I hadn’t considered.</p>
+<h3>Getting an idea into someone’s hands</h3>
+<p>When people ask if AI makes me nervous about becoming a developer, I usually end up telling them why I’m excited. I used to spend so long getting a first version working that it took ages to find out whether I’d even understood the problem. With AI, I can try an idea sooner. I still have to understand the system, test what breaks and decide which tradeoffs are worth making.</p>
+<p>One question keeps coming up in Vancouver. How do you make a new friend when everyone seems to have their own circle already? I’ve heard it often enough to start experimenting with what makes the first interaction easier.</p>
+<p>With <a href="#trymydays">TryMyDays</a>, I wanted someone who liked a friend’s routine to be able to try it and send back their version. With <a href="#campus">Still on Campus</a>, I went a step earlier. What if two people don’t know each other yet? A quick game gives them a reason to talk.</p>
+<p>Some students told me they met alumni in the game and stayed in touch on LinkedIn. That’s the part I keep thinking about. Something I built gave two people a reason to meet, and they took it from there.</p>
+<p>I expect to graduate in spring 2028. For my next co-op, I’d love to work with people who enjoy following a problem all the way from a user’s comment to a fix we can measure.</p>
+</dialog>
 <dialog id="desk-story" aria-labelledby="desk-title"><form method="dialog"><button>Close ×</button></form><div class="eyebrow">Aiden’s computer</div><h2 id="desk-title">Developer notebook</h2><p>Pick a story to see what happened behind the screen.</p><button class="pick" data-open="campus-story"><small>Still on Campus / 3 notes</small>Multiplayer, player feedback and server updates</button><button class="pick" data-open="video-story"><small>TryMyDays / 4 notes</small>Playback, database performance and uploads</button><button class="pick" data-open="scan-story"><small>Preflight Guard</small>Which warnings should stop a release?</button><button class="pick" data-open="engine-story"><small>Social Gaming Platform</small>Catching a broken rule before anyone joins</button><button class="pick" data-open="rush-story"><small>Reaction Rush</small>How one disconnect froze a match</button></dialog>
 
 <script>
@@ -934,7 +999,7 @@ byId('rule').onclick=()=>{
  const alt=byId('rule').parentElement.classList.toggle('alternate');
  byId('example').textContent=alt?'Example / Everyone answers at once':'Example / Take turns';
 };
-// These are existing public domain recordings, loaded only after opt-in.
+// These are existing public domain recordings, started when the browser allows playback.
 const tracks=['trumpet-over-turntables','sunset-terrace-sax','coffee-steam-beat','boombox-weather','brushes-at-dusk'];
 let context,output,source,selected=0,wanted=false,serial=0;
 const pending=new Map();
@@ -988,6 +1053,14 @@ async function playTrack(on){
 }
 byId('volume').oninput=e=>{if(output)output.gain.value=e.target.value/100};
 byId('sound').onclick=byId('turntable').onclick=()=>playTrack(!wanted);
+// On a fresh visit Web Audio may stay suspended until a user gesture.
+function unlockMusic(e){
+ if(!wanted||context?.state==='running'||e.target.closest?.('#sound,#turntable'))return;
+ context?.resume().catch(()=>{});
+}
+for(const event of ['click','keydown','pointerup'])document.addEventListener(event,unlockMusic);
+playTrack(true);
+document.querySelectorAll('#my-story a').forEach(a=>a.onclick=()=>byId('my-story').close());
 
 document.querySelectorAll('[data-jump]').forEach(b=>{
  b.onclick=()=>{const item=byId(b.dataset.jump);item.focus({preventScroll:true});item.scrollIntoView({block:'start',behavior:paused?'instant':'smooth'})};
@@ -1032,59 +1105,7 @@ const ink='#151729',cream='#ffdfa6',gold='#e69a53',teal='#70d5c3',red='#b84543';
 function backdrop(id,paint){
  let c=document.createElement('canvas');c.width=540;c.height=byId(id).height;paint(studio(c));return c;
 }
-function pavilion(p,x,y,w,high){
- const {box,line}=p;
- box('#351f34',x-w*.38,y,w*.76,high);
- for(let j=-3;j<=3;j++){
-  let a=Math.floor(x+j*w*.1);
-  box('#e49254',a-w*.04,y+5,w*.08,high-7);
-  for(let k=0;k<5;k++)box('#8c4638',a-w*.04+k*w*.016,y+5,1,high-7);
-  for(let k=7;k<high;k+=4)box('#8c4638',a-w*.04,y+k,w*.08);
- }
- for(let j=-4;j<=4;j++){let a=x+j*w*.09;box('#79303b',a-2,y,4,high);box('#ce5744',a-1,y,1,high-1);box('#557f73',a-3,y+3,6,4)}
- box('#366766',x-w*.43,y-1,w*.86,3);
- for(let i=-w/2;i<=w/2;i++){
-  const f=Math.abs(i)/(w/2),r=Math.floor(y-3-8*Math.pow(f,5)),d=Math.floor(y-16+Math.min(1,f*1.6)*5-7*Math.pow(f,7));
-  box('#212039',x+i,d,1,r-d+2);
-  box(i%3===0?'#557280':'#354665',x+i,d+1,1,Math.max(1,r-d-2));box('#85a39b',x+i,d);
-  box('#ce7547',x+i,r+1);box('#243446',x+i,r+2);
- }
- for(let a of [-1,1]){line('#15162c',x+a*w*.5,y-11,x+a*(w*.5+4),y-16,2);box(gold,x+a*(w*.5+4),y-17,2,2)}
- box('#193046',x-w*.27,y-17,w*.54,3);box('#709095',x-w*.27,y-18,w*.54);
- for(let a of [-1,1]){box('#244354',x+a*w*.27,y-21,2,5);box('#e8b870',x+a*w*.27,y-22,2,2)}
-}
-function palaceScene(level){return backdrop('palace',p=>{
- const {box,disk,line,rnd,sky,star,mist,ridge}=p;
- sky(['#141a34','#384366','#93526d','#e48169'],90);
- for(let i=0;i<200;i++)box('#eac59b',rnd()*540,rnd()*53);
- for(let x of [36,105,161,235,327,379,404,496])star(x,5+rnd()*27,cream);
- for(let i=0;i<12;i++)mist(i*48-15,27+rnd()*22,20+rnd()*51,'#9d687f');
- ridge('#634b70',56,16,1);ridge('#39395b',65,17,6);
- for(let i=0;i<5;i++)mist(i*116,64+rnd()*8,104,'#825971');
- if(level>=5)for(let x of [12,95,174,371,450,535]){pavilion(p,x,84,88,22)}
- if(level>=5)for(let x of [85,454]){pavilion(p,x,55,96,22);pavilion(p,x,75,132,33)}
- box('#22223c',0,98,540,40);
- for(let i=0;i<340;i++){let x=rnd()*540;box(i%5?'#464064':'#af615b',x,101+rnd()*35,1+rnd()*9)}
- if(level>=4){pavilion(p,270,51,150,51);
- for(let x of [215,321]){box('#572034',x,49,9,54);box('#bb4a3d',x+2,50,3,53);box('#ec9864',x+2,54,4);box('#457c73',x-1,95,11,6)}
- box('#1d3843',224,49,97,7);box('#7caa84',226,50,92,1);
- for(let x=226;x<320;x+=7){box('#d09953',x,52,4);box('#bb5a46',x+1,53,2,2)}
- box('#47263c',184,102,172,6);box('#c57854',184,102,172,2);box('#151e36',180,108,180,4);
- for(let i=0;i<6;i++){box('#746078',224-i*4,109+5*i,92+i*8,2);box('#29273e',224-i*4,111+5*i,92+i*8,3)}
- }
- for(let x of [36,145,180,358,398,499]){
-  const m=x>270?-1:1;
-  line('#171b30',x,111,x+m*6,81,4);line('#171b30',x+m*6,81,x-m*6,60,3);
-  for(let j=0;j<12;j++){let X=x-26+rnd()*52,Y=57+rnd()*33;line('#171b30',x+m*5,85,X,Y,2);for(let k=0;k<12;k++)disk(k%3?'#1e3141':'#2e4950',X+rnd()*18-9,Y+rnd()*6,2+Math.floor(rnd()*3))}
- }
- if(level>=4)for(let x of [0,540]){
-  const m=x? -1:1;
-  line(ink,x,72,x+m*86,10,6);line(ink,x+m*47,36,x+m*122,33,3);
-  for(let j=0;j<175;j++){let X=x+m*rnd()*147,Y=rnd()*32;disk(['#702d4b','#b34a60','#da726b','#81334f'][j%4],X,Y,1+Math.floor(rnd()*6))}
- }
-});
-}
-const cafePen=studio(byId('coffee')),palPen=studio(byId('palace'));
+const cafePen=studio(byId('coffee'));
 const cafeBG=backdrop('coffee',p=>{
  const {box,disk,line,sky,rnd,star}=p;
  sky(['#211a2b','#7e4343','#ba7050'],115);
@@ -1127,7 +1148,7 @@ function spawnGate(x){
  const gap=30-zone*.92;
  const base=clamp(run.lastY+(Math.random()<.5?-1:1)*(17+Math.random()*28),28+gap,130-gap);
  run.lastY=base;
- run.gates.push({x,base,y:base,gap,shift:n>=6&&Math.random()<.6?Math.min(10,zone*2+4):0,phase:Math.random()*6,taken:false,passed:false,struck:false,power:n%7===5,number:n,bean:n>1&&Math.random()<.56,beanY:Math.random()<.5?42:110})
+ run.gates.push({x,base,y:base,gap,shift:n>=6&&Math.random()<.6?Math.min(10,zone*2+4):0,phase:Math.random()*6,taken:false,passed:false,struck:false,power:n%10===7,number:n,bean:n>1&&Math.random()<.56,beanY:Math.random()<.5?42:110})
 }
 function resetFlight(mode){
  const w=field.width;
@@ -1195,10 +1216,15 @@ function spark(x,y,c,label){
  run.toast=label;run.ttl=.72;
  for(let i=0;i<15;i++)run.sparks.push({x,y,c,vx:Math.random()*78-39,vy:Math.random()*88-58,life:.28+Math.random()*.32})
 }
+// Match the early pace, then ease into a slower, unbounded climb.
+function flightSpeed(distance){
+ const gates=distance/124;
+ return 57+2.1*Math.min(gates,32)+32*Math.log1p(Math.max(0,gates-32)*2.1/32)
+}
 function simulate(dt){
  const r=run,w=field.width;r.t+=dt;
  if(r.mode!=='fly')return;
- const speed=Math.min(135,57+Math.floor(r.passed/4)*9);
+ const speed=flightSpeed(r.travel);
  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
  const steer=(v,a)=>v+(a-v)*(1-Math.exp(-19*dt));
  r.vx=steer(r.vx,drag?clamp((drag.x-r.x)*17,-170,170):axis('ArrowRight','ArrowLeft')*115);
@@ -1291,196 +1317,289 @@ function drawFlight(){
  if(r.flash>0)box('#ff675333',0,0,w,140)
 }
 
-const story=[
- ['A freezing start','A shivering servant in Joseon wishes for a warm floor. The sky sends something else.','Open the sky ↓'],
- ['Special delivery','A MacBook and an AI assistant from 2026. No charger. Better code fast.','Code floor heating'],
- ['Warm at last','The ondol works! Now the village wants a census app.','Build the census'],
- ['Admin access','He gave himself admin rights. The only role in the dropdown is “King”.','Save as king'],
- ['His Majesty','He has a crown, a heated floor and exactly one room.','Build a palace'],
- ['Grand opening','A whole palace for one guy? Invite the village, the court and the kitchen crew.','Send invitations'],
- ['The royal court','The ministers want a cabinet meeting. The king has two turntables.','Throw a party'],
- ['DJ Your Majesty','The ministers are breakdancing. The king is on the decks. Nobody is taking minutes.','Replay ↻']
-];
-const scenes=[0,4,5].map(palaceScene);
-let level=0,moon=0,clock=0,changed=-6000,burst=-6000,hint=0;
-function storyUI(){
- let [title,msg,label]=story[level];
- byId('chapter').textContent='JOSEON   '+(level+1)+' / 8    '+title.toUpperCase();
- byId('royalMsg').textContent=msg;byId('compile').textContent=label;
- byId('helper').hidden=!level;byId('remix').hidden=level!==7;
- byId('king').setAttribute('aria-label',label);
+</script>
+<script>
+// Binary order: sketchbook/photos, planning/baking, job/studio,
+// home/abroad, marriage/single, reunion/train. Avatar never changes the outcome.
+const journey=(()=>{
+const endings=`
+The longer crossing|At your birthday picnic, your spouse unfolds your teenage street sketches. Outside, a whole kindergarten class crosses on one green light you helped lengthen.|Sometimes a few extra seconds are a lifetime of kindness.
+Window seat|On your anniversary train, you draw the town you helped plan. Your spouse pencils in the bench where you first kissed.|The heart keeps its own street names.
+The borrowed street|Your neighbours close the street for your birthday. Someone has chalked your first street design onto the pavement, complete with an enormous slide.|Leave a little room in the plan for play.
+End of the line|You ride the line you helped plan all the way to the sea. In your sketchbook, a passenger adds the best place to get fries.|A good map has room for another hand.
+Two hometowns|Your spouse hangs your old drawings beside plans of the plaza you helped build abroad. At dinner, friends from both cities argue about which one has better benches.|You can belong to two places at once.
+The quiet carriage|You and your spouse take a rail holiday across your adopted country. Your old notebook finally fills up with sketches of places you can reach without a car.|There is joy in travelling through an idea you once had.
+A very long table|You host dinner in the first public square you worked on abroad. A neighbour hands you a sketch of the square, with you at the head of the table.|Stay long enough and you become part of the landscape.
+The pocket atlas|On a solo train trip you turn your sketches of your adopted city into a tiny guide. A stranger asks for a copy before you finish the cover.|What comes easily to you can open a door for someone else.
+A garden in the margin|Your spouse brings out a drawing you made at seventeen. Your little design studio turned that patch of weeds into the garden where everyone is eating cake.|Some ideas need years of sunlight.
+The tiny office|From your train window you spot the old shop where you opened your studio. Your spouse still remembers how you both had to stand up to open the door.|A small beginning can hold a very big life.
+An open gate|Your former apprentices arrive for supper carrying drawings. They’ve designed a courtyard for your block and saved the sunniest corner for you.|Teach someone to draw and one day they may draw you a garden.
+The slow survey|You spend a month on trains, sketching the station squares your studio designed. At the last one you stay to watch a chess match until dusk.|You’re allowed to linger in the places you worked so hard to reach.
+First client|At dinner in your adopted city, your spouse introduces the neighbour who gave your studio its first job. You pull out the original plan, drawn on a paper bag.|Trust often arrives before the proper stationery.
+The paper bridge|On the train across the border your spouse slips a drawing into your notebook. It’s the first footbridge your little studio built abroad, drawn from memory.|The best souvenirs are sometimes someone else’s memories.
+Shared shade|Your friends abroad gather under trees you drew as tiny circles for your first client. You push three tables together and still run out of shade.|Plant for a gathering you can’t yet imagine.
+An extra platform|You close your studio for the summer and board a train with a blank sketchbook. By noon you’re drawing an imaginary station with a library for a roof.|Curiosity makes excellent company.
+Blueprint for a cake|At the reunion your spouse cuts into a cake shaped like your old school. Years in a hotel kitchen finally taught you how to make the roof stay on.|Even a serious drawing can turn into dessert.
+A sweet detour|On the train you and your spouse split a pastry from the hotel where you trained. You still draw the layers before taking the first bite.|Keep the rituals that make an ordinary morning yours.
+Table for twelve|You invite the night shift over after your last hotel breakfast service. You draw everyone’s favourite pastry on a place card and keep the floury hugs.|A career can be measured in the people who stay for breakfast.
+A baker’s field notes|You take the train from bakery to bakery, sketching ovens and tasting the local bread. The last baker asks you to sign the drawing.|There’s always more to notice when you’re hungry.
+The welcome cake|At your new home abroad, your spouse serves a cake shaped like the hotel where you got your start. Everyone insists on eating their own window.|A strange skyline can become familiar one window at a time.
+The pastry map|You and your spouse take a train through your adopted country. The route follows a trail of tiny croissants you drew in the margins years ago.|Follow a small delight and see how far it takes you.
+The midnight shift|Your old hotel crew shows up at midnight with candles. You draw a ridiculous portrait of everyone around your kitchen table, still in their tall hats.|Midnight is morning to the right crowd.
+One more lesson|On a train abroad you sketch a spiral bun. The woman opposite folds her napkin to show you a better twist, and you both burst out laughing.|An expert can still be a delighted beginner.
+The first sign|Your spouse finds the pencil sketch for your bakery sign. You hang it above the birthday table, right beside the real one, now faded by thirty summers.|Let time leave its fingerprints on the things you love.
+Closed for cake|You and your spouse put a hand-drawn sign in the bakery window and catch the train. For once someone else is making your birthday cake.|A day off belongs in the recipe too.
+The flour mural|At your bakery reunion, regulars cover a paper tablecloth with drawings of their favourite buns. You frame it in the window the next morning.|A neighbourhood is a collection of small loyalties.
+An edible railway|You hand the bakery keys to your apprentice and take a long train ride. Your notebook fills with plans for a gingerbread railway to build together this winter.|Handing over the keys leaves both hands free to play.
+A sign in two languages|Your spouse hangs your first hand-lettered menu in the bakery abroad. Everyone at supper still calls the buns by the names you invented before you knew the words.|A warm loaf can start a conversation in any language.
+Bread on board|Your spouse packs the rolls that got your bakery through its first winter abroad. You sketch the passing mountains while the whole carriage asks what smells so good.|Carry a little of home into the unknown.
+Sunday regulars|At your bakery abroad you sketch portraits of the regulars on their bread bags. They surprise you at dinner with a portrait of you, apron and all.|People notice the person who notices them.
+The travelling oven|You take a train across your adopted country with a notebook of oven designs. A month later, the bakery has a tiny travelling twin on wheels.|There are plenty of ways to take a favourite place with you.
+The same corner|Your spouse gathers your school friends on the corner in your oldest photo. It’s a pedestrian plaza now, thanks in part to you. Everyone strikes the same terrible poses.|A place can change and still keep a promise.
+Back row, left|On the train through town your spouse spots a face in your class photo. It’s the friend who helped win support for the station outside your window.|Look closely at the people who were there at the beginning.
+The class picnic|You book the park your city team helped restore. Your classmates arrive with folding chairs, and this time you make sure the photographer is in the picture.|Set the timer and step into the frame.
+A stranger’s stop|You ride the tram route you worked on and photograph every stop. At the last one, a stranger offers to take your picture. It’s your favourite of the lot.|It feels good to be seen once in a while.
+The welcome committee|At home abroad, your spouse sets out photos of your first planning meeting. Half the people around the dinner table once argued with you about a bike lane.|A good disagreement can be the start of a long friendship.
+Two tickets home|On a train with your spouse you compare photos of your first city and the one you helped shape abroad. You both call the next station home.|Home can be a word you learn to say twice.
+First snow|You host the neighbours who helped you through your first winter abroad. Your photo of their footprints became the path the city paved through the park.|People often show you the way before you ask.
+The empty square|You catch the early train to photograph a square you helped design abroad. It’s already full of dancers. You put the camera away and join in.|Sometimes the best picture is the one you miss.
+Before and after|At your studio’s birthday dinner, your spouse projects photos of the old parking lot onto the wall of the busy market you designed there.|It takes imagination to see a gathering in an empty lot.
+Five stops together|You and your spouse ride the train to five places your studio helped change. Your favourite photo is still the two of you eating chips on the platform.|Ordinary moments age beautifully.
+The little cinema|You turn your studio wall into a screen for old neighbourhood photos. At supper, a former classmate recognises the shop where you first dreamed up the studio.|A city remembers through the people who tell its stories.
+The unofficial tour|You take a train to visit a former intern’s first plaza. She hands you a camera and points out all the corners you taught her to look for.|A good teacher gets to see through someone else’s eyes.
+The borrowed projector|Your spouse screens the photos that won your first overseas commission. The neighbours cheer loudest for the dog who wandered into every shot.|A little imperfection makes a story worth retelling.
+A different angle|On holiday by train, your spouse photographs you admiring a station roof. Your studio designed the square outside, but today you’re happily off duty.|You don’t have to make a beautiful thing to enjoy it.
+The new local|You invite the block over to your studio abroad. You show a photo of the day you arrived, and a neighbour points out her younger self in the background.|Some friendships begin long before the introduction.
+A roll of film|You take the scenic train with the old camera that helped launch your studio abroad. You give yourself exactly one roll of film and a whole week to use it.|A limit can be an invitation to look longer.
+A birthday in layers|Your spouse brings your school friends to the hotel for cake. You’ve recreated the lopsided one in your graduation photo, right down to the missing corner.|Some things are worth getting beautifully wrong again.
+The breakfast train|On your first free Saturday after years of hotel shifts, you and your spouse take the morning train. Your first holiday photo is breakfast served to you.|Let somebody else butter the toast today.
+The kitchen album|Your hotel crew comes over with a photo album full of flour fights and first attempts. The youngest baker has made your favourite tart without asking.|The things people remember about you can be wonderfully small.
+The early light|You trade the hotel’s dawn shift for a sunrise train. Years of waking before the city have made you a very good photographer of empty streets.|An old habit can find a lovely new purpose.
+A familiar face|Your spouse spots a school friend in an old photo and secretly invites them abroad. You walk out of the hotel kitchen carrying dessert and nearly drop it.|Distance can disappear in the time it takes to recognise a smile.
+Another sunrise|On the train through your adopted country, you and your spouse photograph the sunrise. For decades you watched it from the hotel kitchen and described it over dinner.|What a gift to finally share the view.
+The long breakfast|Your hotel friends abroad arrive with food from six different kitchens. You take a photo of the table and decide to make breakfast an all-day affair.|A feast starts when someone pulls up another chair.
+Postcards at dawn|You take the first train out of your adopted city. At each stop you send a breakfast photo to the old hotel crew. By noon they’ve sent a dozen back.|Travelling alone can still be a group conversation.
+The window seat|You and your spouse invite your old friends back to the bakery. The window is full of school photos, and the same friends still fight over the same chair.|Familiar laughter is a very good reason to stay.
+Something for the ride|You lock the bakery and board a train with your spouse. Inside the lunch bag is a photo from opening day and two buns from your first menu.|Save a taste of where you started.
+The wall of regulars|For your birthday, everyone in the bakery’s photo wall turns up in person. You squeeze in one more chair, then six more.|A full table is a fine kind of wealth.
+A route in crumbs|You leave the bakery in good hands and follow a railway map your regulars covered in pastry recommendations. You send them photographic proof of every bite.|Trust the people who know your favourite snacks.
+Opening night, again|At your bakery abroad, your spouse recreates the photo from opening night. This time the queue curls around the block and everyone gets a slice.|It can take years to see how many people were rooting for you.
+The honeymoon tin|You and your spouse finally take the rail trip you postponed to open the bakery abroad. The biscuit tin holds your wedding photo and two first-class tickets.|A delayed dream can still arrive right on time.
+A second family album|Your bakery abroad hosts a potluck. Your youngest regular takes the group photo and insists you stand in the middle. You put it beside your old class picture.|Family can grow one familiar face at a time.
+Last train, first page|You board the night train with your camera and a box of pastries from your shop abroad. By the next station you’ve made a friend and started a new album.|There’s no age limit on a first chapter.
+`.trim().split('\n').map(row=>row.split('|'));
+const stage=byId('life'), title=byId('life-title'), description=byId('lifeText'), thought=byId('keepsake');
+const back=byId('backLife'),restart=byId('restartLife'),options=[...byId('lifeChoices').children];
+const key='ap-lifetimes-v1';
+const found=new Set();
+try{
+ for(const i of JSON.parse(localStorage.getItem(key)||'[]'))if(Number.isInteger(i)&&i>=0&&i<64)found.add(i)
+}catch{}
+let hero=null,path=[],time=0,scene;
+const ages=[17,18,26,31,38,60];
+function story(){
+ const [photos,bake,own,away,single]=path;
+ if(hero===null)return ['One More Lifetime','What if you could grow up all over again? Pick a character, then make six choices. All 64 lives end happily.','Play as a man','Play as a woman'];
+ switch(path.length){
+ case 0:return ['One last evening before exams','Your friends are catching the train to the beach. You’ve also been looking forward to a quiet evening finishing a school project on the streets around your station.','Stay and sketch the streets','Go take photos with friends'];
+ case 1:return ['Two offers on the same morning',(photos?'Your beach photos now hang in the station café.':'The station café has your street sketches on display.')+' You’ve been accepted to study urban planning. The baker downstairs has also offered to teach you everything she knows.','Go to university','Apprentice at the bakery'];
+ case 2:return bake?['Who gets the first loaf?','After years of early mornings, you’ve saved enough to rent a tiny shop. A hotel by the station wants you to join its pastry team.','Join the hotel kitchen','Open a bakery']:
+ ['Who gets your first pitch?','You’ve spent a few years designing public spaces. The city offers you a permanent job just as a friend suggests opening a small design studio together.','Work for the city','Start a design studio'];
+ case 3:{
+ const work=bake?(own?'Your bakery sells out most mornings.':'You’re in charge of breakfast at the hotel.'):(own?'Your studio has a waiting list.':'You know your city’s streets by heart.');
+ return ['A one-way ticket?',work+' A friend overseas sends you a lead on '+(own?'a space to set up shop':'a similar job')+' in a seaside town. The train to the airport leaves at dawn.','Put down roots here','Start fresh abroad']
+ }
+ case 4:return ['What does home look like?',(away?'Seven years in a new country and you finally know the neighbours by name.':'You’re still a short walk from the café where it all began.')+' You’re imagining the next twenty years. Who do you see coming through the door?','Marry someone I love','Stay single, close to friends'];
+ case 5:return ['A birthday to remember',(single?'Your closest friends offer to organise a party.':'Your spouse asks how you’d like to celebrate.')+' You find your old '+(photos?'camera':'sketchbook')+' beside a railway timetable. There’s still time to book a trip.','Bring everyone together',single?'Take a solo train trip':'Take the train together'];
+ }
 }
-function guest(x,y,i,t){
- const {g,box,disk,line}=palPen;
- const dance=level===7,spin=dance&&i%3===0,step=dance?Math.sin(t/133+i):0;
- const robe=['#429b93','#dc657b','#617ec7','#c8925b','#8a6bbc','#e69976'][i%6],face='#ffc28b';
- g.save();g.translate(Math.round(x),Math.round(y));
- if(spin){
-  g.translate(0,-14);g.rotate(Math.floor(t/95+i)*Math.PI/6);g.translate(0,12);
- }else{g.translate(0,-Math.round(Math.abs(step)*4))}
- for(let a of [-1,1]){
-  let k=a*(4+(spin?7:step*3));
-  line(ink,a*3,-10,k,-2,3);box('#f7e1bd',k-1,-2,5,2);
-  let h=dance?-15+a*step*10:-10;
-  line(robe,a*5,-16,a*10,h,4);box(face,a*10,h,3,3)
+function update(focus=false){
+ const intro=hero===null,final=path.length===6;
+ stage.toggleAttribute('data-intro',intro);stage.toggleAttribute('data-final',final);
+ restart.hidden=back.hidden=intro;
+ thought.hidden=!final;
+ let lines=story();
+ if(final){
+  const id=path.reduce((n,b)=>2*n+b,0);
+  found.add(id);
+  try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
+  const [name,text,note]=endings[id];
+  lines=[name,text,'Try another life','Change my last choice'];
+  thought.textContent=note;
+  byId('lifeStage').textContent='Ending '+String(id+1).padStart(2,'0')+' / 64';
+  restart.hidden=back.hidden=true;
+ }else byId('lifeStage').textContent=intro?'A playable story':('Age '+ages[path.length]+'  /  Choice '+(path.length+1)+' of 6');
+ title.textContent=lines[0];description.textContent=lines[1];
+ options.forEach((o,i)=>o.textContent=lines[2+i]);
+ byId('collected').textContent=found.size+' of 64 endings found';
+ scene=landscape();draw(time);
+ if(focus){
+  title.focus({preventScroll:true});
+  const r=stage.getBoundingClientRect();
+  if(r.bottom>innerHeight||r.top<0)stage.scrollIntoView({block:r.height>innerHeight?'end':'center',behavior:'instant'})
  }
- box(ink,-7,-18,15,13);box(robe,-6,-17,13,11);box(cream,-6,-14,13,2);
- if(i%2){box(robe,-8,-10,17,6);box('#f6b890',-8,-5,17,2);disk(ink,0,-31,4)}
- box(ink,-7,-30,15,13);box(face,-6,-26,13,8);
- box(ink,-3,-24,2,2);box(ink,3,-24,2,2);box('#b15a51',0,-20,2);
- if(!(i%2)){box(ink,-5,-34,11,7);box(ink,-10,-30,21,2);box(gold,-5,-30,11)}
- if(dance){box(ink,-7,-25,15,2);box(ink,-5,-24,5,3);box(ink,2,-24,5,3);box(teal,-4,-24,2)}
- g.restore()
 }
-function court(t){
- const {g,box,disk,line,star}=palPen;
- const age=paused?5000:t-changed,party=level===7,phase=Math.floor(t/210)%2;
- const fall=Math.round(118*Math.pow(Math.max(0,1-age/700),2));
- g.drawImage(scenes[level>=5?2:level>=4?1:0],0,0);
- disk('#ffb878',195,27,16);disk('#ffe5ad',195,27,14);
- if(moon)disk('#373756',195+(moon===1?6:-7),23,13);
- if(level<4){
-  for(let i=0;i<540;i++)box('#b9b5c6',i,101+Math.sin(i/17)*2,1,38);
-  for(let i=0;i<40;i++)box('#9992ac',(i*83)%540,106+(i*7)%32,12);
-  for(let i=0;i<75;i++)box('#fff3db',(i*97+t*.009)%540,(i*31+t*.027)%136,1+i%2,1);
-  for(let a of [-1,1]){
-   let x=270+a*92;box('#432c39',x-3,75,6,34);box('#432c39',x-7,78,15,12);box('#f38843',x-5,79,11,9);
-   if(level>=2)disk(cream,x,84,4)
-  }
-  if(level>=2){
-   box('#422333',211,98,118,19);box('#a15136',214,103,112,11);
-   for(let i=0;i<8;i++){box('#ed8c42',215+i*14,102,12,10);box('#ffca69',215+i*14,103,12,3)}
-   for(let i=0;i<11;i++)box('#f8c278',219+i*10+Math.sin(t/200+i)*2,97-((t/60+i*9)%26),2,3);
-   if(level===3){pavilion(palPen,270,63,106,35);box('#f3d197',211,55,29,36);box('#754131',208,54,35,3);box('#754131',208,89,35,3);for(let i=0;i<5;i++)box('#654044',215,61+i*5,15+i%3*3,2)}
-  }
- }
- if(level>=4){
-  for(let x of [49,117,205,335,415,491]){
-   const y=x===205||x===335?58:77;
-   const sway=Math.round(Math.sin(t/630+x)*2);
-   line('#171831',x,y-12,x+sway,y);x+=sway;
-   box('#352038',x-3,y-1,7,13);box('#ef5140',x-4,y+1,9,9);box('#ff974d',x-3,y+1,6,9);box('#ffda7d',x-1,y+1,2,9);box('#f29f43',x,y+12,1,5)
-  }
-  for(let i=0;i<27;i++)box('#ffa697',(i*83+t*.012)%540,(i*37+t*.008)%135,2);
- }
- if(party){
-  for(let a of [-1,1])for(let j=0;j<3;j++){
-   g.fillStyle=['#f8a35035','#6be4dd42','#ef80af41'][j];g.beginPath();g.moveTo(270+58*a,90);let x=270+a*(48+j*78+Math.sin(t/480+j)*45);g.lineTo(x,0);g.lineTo(x+a*33,0);g.fill()
-  }
-  for(let x of [218,301]){box(ink,x,78,22,29);for(let y of [85,98]){disk('#566071',x+11,y,6);disk('#1b1830',x+11,y,4);disk(phase?teal:gold,x+11,y,2+phase)}}
- }
- g.save();g.translate(level<2?Math.round(Math.sin(t/51)*1.5):0,party?-phase*3:0);
- if(level<4){
-  for(let a of [-1,1]){box('#563d3c',266+a*7,90,7,12);box('#281c29',264+a*7,100,11,3)}
-  let robe=level===3?'#35818b':level===2?'#8a473a':'#8c705c';
-  box('#3a2637',253,74,34,22);box(robe,255,75,30,20);line(cream,260,75,271,85,2);line(cream,279,75,270,85,2);
-  box('#e6a570',258,60,24,15);box('#ffcb8e',261,72,18,5);box(ink,256,55,27,8);disk(ink,268,53,6);
-  for(let i=0;i<5;i++)box(ink,257+i*5,61,3,i%3+3);
-  for(let a of [-1,1]){box(ink,269+a*5,66,3,3);box('#e67c5d',268+a*8,70,4);line(robe,269+a*15,77,270+a*6,87,5);box('#fbad78',268+a*6,86,5,4)}
-  box(level<2?'#594882':'#923b34',267,72,6,2);
-  if(level<2){box('#392634',256,88,5,5);box('#d7ab78',278,79,6,5);for(let j=0;j<4;j++)box('#463240',257+j*7,93,3,4);
-   for(let a of [-1,1])for(let j=0;j<3;j++)line('#b9dbf1',270+a*(20+j%2*3),67+j*4,270+a*(23-j%2*3),71+j*4);
-   disk('#ecedff99',284+(t/76)%17,72-(t/98)%15,3)
-  }
-  if(level===3){box(ink,252,57,36,4);box(ink,260,48,20,10);box('#91d9c1',259,55,22,2)}
- }else{
- // A fictional court programmer in a red robe and winged royal hat.
- box('#291e33',246,76,46,25);box('#a63339',249,77,40,23);
- disk('#792738',269,87,17);box('#d34239',254,77,30,22);
- box('#f3b456',253,94,32,3);disk('#f2b048',269,85,6);disk('#bd3c37',269,85,4);
- line(cream,260,75,270,85,2);line(cream,278,75,269,84,2);
- box('#231928',257,57,24,19);box('#ef9964',256,65,26,6);box('#ffbe83',259,61,20,12);box('#ffbe83',262,73,14,3);
- box('#331e32',263,65,3,Math.floor(t/170)%20?3:1);box('#331e32',273,65,3,Math.floor(t/170)%20?3:1);
- box('#f07f65',260,69,4);box('#f07f65',275,69,4);box('#392232',266,71,7);box('#392232',267,74,5,4);
- box('#16162b',255,55,28,8);box('#17172d',258,47,22,10);box('#25243a',261,44,16,6);box('#d29b53',256,60,26);
- for(let a of [-1,1]){line('#17172d',269+a*11,57,269+a*19,46,3);box('#1c1c31',268+a*20,43,4,8);box('#624251',269+a*20,44,1,4)}
- box('#dfad5f',268,56,3,4);
- }
- if(level){
-  box('#492534',240,97,61,5);box('#eda25d',239,96,62,2);
-  for(let x of [248,286])box('#7b3340',x,100,5,6);
-  if(!party){
-   g.save();if(level===1)g.translate(0,-fall);
-   box('#8594ac',256,80,27,15);box('#c3c8d5',257,81,25,13);box('#e5e4de',252,94,34,2);box('#edf0ef',266,86,3,2);box('#edf0ef',271,86,2,2);box('#edf0ef',267,88,5,2);g.restore();
-  }else{
-   box(ink,256,64,27,3);for(let x of [259,271]){box(ink,x,65,9,5);box(teal,x+1,66,3)}
-   box('#4c4a66',241,85,59,12);
-   for(let x of [253,286]){disk(ink,x,90,7);disk(gold,x,90,3);box(cream,x+5*Math.cos(t/120),90+5*Math.sin(t/120),2,2)}
-   for(let j=0;j<5;j++)box(j%2?teal:gold,263+j*3,87,2,3+(j+phase)%3*2);
-   box('#ffba7e',250+phase*4,82,7,5);line('#d44047',283,80,292,64+phase*7,5);box(cream,292,61+phase*7,6,5)
-  }
- }
- g.restore();
- if(level){
-  g.save();g.translate(0,Math.round(2*Math.sin(t/425))-(level===1?fall:0));
- box(teal,311,66,1,6);disk(gold,311,65,2);
- box(ink,300,70,23,15);box('#adb3cd',301,71,21,13);box('#132839',303,73,17,9);
- box(teal,306,76,3,3);box(teal,314,76,3,3);box('#efe0bc',305,85,13,6);box('#5e788b',302,86,3,4);box('#5e788b',318,86,3,4);box('#36868a',308,87,6,2);
- g.restore();
- }
- if(level>=6){
-  for(let i=0;i<14;i++){let x=[25,69,104,145,181,213,240,300,327,355,395,436,473,512][i];guest(x,126+i%2*7,i,t)}
- }
- if(age<940&&level&&!party)for(let i=0;i<46;i++)star(270+Math.sin(i*64)*(age/9),90-(age/12)*(i%6+2)/7,i%2?cream:teal);
- if(party&&burst>=0)paintFinale(t-burst);
-}
-let shells=[],clearSky,round=0;
-function paintFinale(elapsed){
- const {g,line,box,star}=palPen;
- if(elapsed>3400)return;
- g.save();
- for(const [x,y,delay,size,color,offset] of shells){
-  const ms=elapsed-delay;
-  if(ms<0||ms>1550)continue;
-  if(ms<400){
-   const u=ms/400,Y=y+(106-y)*(1-u)**2,X=x+Math.sin(u*Math.PI)*7;
-   g.globalAlpha=.85;
-   line(color,X,Y,X-3,Y+13,1);star(X,Y,'#fff7d5');continue
-  }
-  const f=(ms-400)/1150;
-  const radius=size*(1-(1-f)**3);
-  if(f<.28){
-   g.globalAlpha=.38*(1-f/.28);
-   palPen.disk(color,x,y,Math.round(8+radius*.88))
-  }
-  for(let i=0;i<44;i++){
-   const a=Math.PI*i/22+offset,k=i%2 ? .68 : 1,dx=Math.cos(a)*radius*k,dy=Math.sin(a)*radius*k;
-   const X=x+dx,Y=y+dy+f*f*25;
-   g.globalAlpha=Math.max(0,1-f*f);
-   line(i%3?color:cream,X-dx*.21,Y-dy*.21-f*3,X,Y,i%5===0?2:1);
-   if(i%4===0)star(X,Y,i%8?cream:color);else box('#fff5d8',X,Y,1,2)
-  }
- }
- g.restore()
-}
-function nextScene(){
- clearTimeout(clearSky);level=(level+1)%story.length;changed=clock;burst=-1;shells=[];storyUI();court(clock)
-}
-function fireworks(){
- if(level!==7)return;
- clearTimeout(clearSky);round++;
- const colors=['#ffba6c','#86ebdf','#ff91af','#c6adff','#ffeb94'];
- shells=[217,321,134,409,56,488,235,305,270].map((x,i)=>[x+Math.random()*11-5,18+Math.random()*25,i*205,i===8?57:33+Math.random()*12,colors[(round+i)%5],Math.random()*3]);
- burst=clock;
- byId('royalMsg').textContent=['Encore! Even the royal guard is doing windmills.','The palace has officially lost its security deposit.','One more round. The ministers can sleep tomorrow.'][round%3];
- if(paused){court(clock);shells.forEach(s=>s[2]=0);paintFinale(900);clearSky=setTimeout(()=>{burst=-1;court(clock)},1800)}
- else {court(clock);wake()}
-}
-byId('compile').onclick=nextScene;byId('remix').onclick=fireworks;
-byId('king').onclick=nextScene;
+title.tabIndex=-1;
+function undo(){if(path.length)path.pop();else hero=null;update(true)}
+function reset(){hero=null;path=[];update(true)}
+back.onclick=undo;restart.onclick=reset;
+options.forEach((o,i)=>o.onclick=()=>{
+ if(path.length===6)return i?undo():reset();
+ if(hero===null)hero=i;else path.push(i);
+ update(true)
+});
 
-byId('helper').onclick=()=>{byId('royalMsg').textContent=['AI says “The crown is just a very expensive admin badge.”','AI says “You have 1% battery and a whole dynasty to run.”','AI says “Please stop pushing directly to the throne.”'][hint++%3]};
-byId('luna').onclick=()=>{moon=(moon+1)%3;court(clock)};
+// The station changes with the traveller. Keep the horizon and the platform fixed.
+const pen=studio(byId('station'));
+function landscape(){
+ const n=path.length;
+ return backdrop('station',p=>{
+ const {box,disk,line,sky,rnd,star,mist,ridge}=p;
+ const palettes=[
+ ['#222344','#7b5480','#fa967e','#ffe8ab'],['#736193','#ee9582','#ffe4a0'],
+ ['#35658a','#81bac5','#ffe7ad'],['#373b61','#b56475','#ffbf77'],
+ ['#2b3256','#96578d','#fda590'],['#27546b','#88c5bb','#ffe0a7'],['#181936','#46406d','#f88a79','#ffd491']];
+ sky(palettes[n],72);
+ const sun=path[3]?301:239;
+ for(let i=0;i<105;i++){
+  const x=rnd()*540,y=rnd()*43;
+  if(n!==2&&n!==5){if(i%19===0)star(x,y,'#ffeab4');else box('#fff4c399',x,y)}
+ }
+ for(let i=0;i<3;i++)disk('#ffd58819',sun,32,24-i*4);
+ disk('#ffdf95',sun,32,13);disk('#fff2c0',sun,31,11);
+ for(let i=0;i<26;i++)mist(rnd()*530,20+rnd()*35,8+rnd()*40,'#ffcca856');
+ ridge('#a56879',53,13,2);ridge('#6f5775',59,12,1);
+ for(let x=0;x<540;){
+  let w=3+Math.floor(rnd()*8),h=3+Math.floor(rnd()*((x<205||x>336)?21:7));
+  box('#414365',x,71-h,w,h);
+  for(let k=1;k<h-1;k+=3)for(let j=1;j<w;j+=3)if(rnd()<.46)box('#ffcb82',x+j,71-h+k,1,1);
+  x+=w
+ }
+ box('#415473',0,71,540,30);
+ for(let i=0;i<540;i++){
+  const x=rnd()*540;
+  box(Math.abs(x-sun)<12+rnd()*13?'#ffc585':'#caacc055',x,71+rnd()*24,1+rnd()*8,1)
+ }
+ // Stone bridge, rails and waterside lights.
+ for(let x=0;x<540;x+=24){box('#262639',x,83,4,18);box('#fdb46b',x,82,2)}
+ box('#1d1d36',0,81,540,4);box('#f0aa70',0,81,540);
+ for(let i=0;i<76;i++){const x=rnd()*540;if(Math.abs(x-270)>92)disk('#22263d',x,96,4+rnd()*10|0)}
+ box('#352b42',0,98,540,42);box('#e6a469',0,98,540,2);box('#986059',0,100,540,14);
+ for(let y=106;y<138;y+=8){
+  box('#512f43',0,y,540);
+  for(let x=(y%16)*3;x<540;x+=36)box('#3c293e77',x,y-6,1,6)
+ }
+ for(let i=0;i<280;i++)box('#e7a17950',rnd()*540,100+rnd()*38,rnd()*9+1);
+ box('#ffbf6c',0,119,540,2);
+ for(let x=0;x<540;x+=7)box('#ffcf96',x,117,4);
+ // Platform buildings frame the centre on wide screens.
+ for(const x of [23,405]){
+  box(ink,x,50,112,51);box('#683949',x+3,56,106,43);
+  for(let w=0;w<6;w++){
+   let X=x+7+w*17;
+   box('#382741',X,60,15,36);box('#ffb25f',X+1,62,13,28);
+   box('#ffe1a2',X+1,62,13,9);box('#7e4445',X+7,61,1,28);box('#59303d',X,71,14,2);
+   for(let j=0;j<4;j++)box('#975151',X+1+j*3,89-rnd()*7,2,5)
+  }
+  for(let k=0;k<6;k++){box('#181d37',x-k*3,34+k*3,112+k*6,4);box('#4c4157',x-k*3,34+k*3,112+k*6)}
+  box('#f18a59',x-16,53,144,2);
+  for(let j=0;j<15;j++)box('#472940',x-14+10*j,55,3,5);
+ }
+ })
+}
+function draw(t){
+ time=t;
+ const {g,box,disk,line,star}=pen;
+ const n=path.length,intro=hero===null,night=n===6,outline='#201c32';
+ g.drawImage(scene,0,0);
+ for(let i=0;i<9;i++){
+  let x=190+i*21+Math.sin(i+t/1800)*4;
+  box('#fff2bf',x,72+i%3*3,Math.round(2+1.6*Math.sin(t/550+i)))
+ }
+ // Scratch-built commuter train behind the platform.
+ const tx=night&&path[5]?137+Math.sin(t/1100)*3:Math.floor(t*.035+333)%910-345;
+ for(let j=0;j<5;j++){
+  const x=tx+j*64;
+  box('#29233b',x,62,64,18);box('#b46857',x+1,61,61,17);box('#ffe1ae',x+2,62,59,12);
+  box('#6b3e51',x,74,63,2);
+  for(let k=0;k<7;k++){box('#483852',x+4+k*8,65,6,6);box('#ffbd66',x+4+k*8,65,5,4)}
+  box(ink,x+11,78,7,3);box(ink,x+47,78,7,3)
+ }
+ if(tx<540)box('#fff2a2',tx+317,70,4,3);
+ for(const x of [55,159,211,329,381,485]){
+  box(outline,x-1,58,3,46);box('#a85942',x,61,1,39);
+  box(outline,x-4,101,9,4);disk('#ffac4320',x,56,13);disk('#ffac4320',x,56,9);
+  box(outline,x-5,49,11,13);box('#ffae55',x-4,51,9,9);box('#ffec9c',x-2,51,5,8);
+  box(outline,x-7,48,15,2);box(outline,x-3,45,7,3);box('#ffbe78',x-6,48,13);
+  for(let i=0;i<17;i++)box('#ffac4310',x-i,104+i/2,2*i,1)
+ }
+ for(const x of [173,337]){
+  box(ink,x,90,31,11);box('#804244',x+1,91,29,9);
+  for(let k=0;k<3;k++)box('#da8555',x+1,91+k*3,29);
+  box('#efa768',x-1,100,33,2);box(ink,x+2,102,3,7);box(ink,x+26,102,3,7);
+ }
+ // Each coat, bag, prop and face is drawn on the same pixel grid.
+ function traveller(x,y,femme,colour,age=0,offset=0){
+  const lift=Math.round(Math.sin(t/470+offset)),hair=age>=5?'#d8bfac':femme?'#703340':'#36273c';
+  const skin=femme?'#ffd09c':'#edac76',blink=(t+offset*675)%4050<125;
+  const b=(c,X,Y,W,H)=>box(c,x+X,y+Y,W,H);
+  b('#22192e77',-11,0,22,2);
+  for(const side of [-1,1]){
+   const X=side<0?-7:2;
+   b(outline,X,-10,6,10);b('#445074',X+1,-9,4,6);b('#fff2cb',X,-3,6,2);
+  }
+  y+=lift;
+  b(outline,-9,-21,18,14);b(colour,-7,-20,14,12);b('#ffffff40',-6,-17,2,7);
+  for(const i of [-1,1]){b(outline,i*9-2,-18,5,10);b(colour,i*9-1,-17,3,6);b(skin,i*9-1,-11,3,2)}
+  b(cream,-6,-20,12,3);b(cream,2,-17,3,4);
+  if(femme){b(outline,-12,-32,24,14);b(hair,-11,-31,22,12);disk(outline,x+9,y-36,5);disk(hair,x+9,y-36,4)}
+  b(outline,-11,-35,22,13);b(outline,-8,-38,16,19);b(hair,-9,-34,18,11);b(hair,-7,-37,14,6);
+  b(skin,-8,-30,16,8);b(skin,-6,-22,12,2);
+  b(hair,-8,-32,6,5);b(hair,-3,-33,6,4);b(hair,6,-31,3,6);
+  b('#fff4dc55',-6,-35,7,1);
+  for(const side of [-1,1]){b(outline,side*4-1,-27,2,blink?1:3);b('#de7864',side*6-1,-24,2,1)}
+  b('#813d40',-1,-23,3,1);
+  if(femme){b('#ffbe77',7,-33,3,3);b('#ffebe2',6,-32,5,1)}
+  if(age>=2&&path[1]){b(cream,-7,-15,14,6);b('#d6935e',-5,-14,10,2)}
+  if(age===2&&!path[1]){b(outline,-13,-37,26,3);b(outline,-8,-40,16,4);b(gold,11,-35,1,6)}
+  if(age>0&&path[0]){b(outline,-5,-16,10,7);b('#97abc1',-2,-15,5,5);b(ink,-1,-14,3,3)}
+ }
+ const x=intro?246:n>=5&&!path[4]?252:270;
+ traveller(x,111,hero===1,hero?'#c8574e':'#258e95',n);
+ if(intro)traveller(294,111,true,'#c8574e',0,2);
+ if(n>=5&&!path[4])traveller(288,111,!hero,'#af774b',5,3);
+ if(night&&!path[5]){
+  for(let i=0;i<4;i++)traveller([200,226,313,340][i],114,i%2,['#836393','#a2425d','#3b8c73','#e39549'][i],0,i+1);
+  for(let i=0;i<27;i++){let y=23+9*Math.sin(i*Math.PI/13);box(i%2?'#ffcf78':'#ff958b',166+i*8,y,3,4)}
+ }else{
+  const j=intro?267:x-23;
+  box(ink,j,94,7,6);box(gold,j+1,95,5,4);
+  box(ink,j-5,98,17,13);box(n>=3&&path[2]?'#458278':'#b8523f',j-4,99,15,10);
+  box(cream,j-1,99,2,10);box(gold,j+6,99,2,10);
+ }
+ for(let i=0;i<7;i++){let X=200+i*23,Y=9+(i*11)%20;if(Math.sin(t/600+i*4)>.2)star(X,Y,'#fff0bc')}
+}
+update();
+return {draw}
+})();
+</script>
+<script>
+let clock=0;
 let stamp=0,lastDraw=-100,inView=new Set(),playingFrame=false;
 function frame(time){
  const dt=Math.min(50,time-stamp);stamp=time;
  if(!document.hidden){
   if(inView.has('coffee')&&(run.mode==='fly'||!paused&&run.mode==='ready')){
-   simulate(dt/1000);drawFlight()
+   let remaining=dt/1000;
+   while(remaining>0){
+    const step=Math.min(remaining,1/60,6/(flightSpeed(run.travel)+170));
+    simulate(step);remaining-=step
+   }
+   drawFlight()
   }
-  if(inView.has('palace')&&!paused){
+  if(inView.has('station')&&!paused){
    clock+=dt;
-   if(time-lastDraw>=42){court(clock);lastDraw=time}
+   if(time-lastDraw>=42){journey.draw(clock);lastDraw=time}
   }
  }
  playingFrame=!!(inView.size&&!paused||inView.has('coffee')&&run.mode==='fly')&&!document.hidden;
@@ -1494,10 +1613,10 @@ const watch=new IntersectionObserver(entries=>{
  }
  wake()
 });
-function setMode(){if(paused){pauseFlight();burst=-1}court(clock);drawFlight();wake()}
+function setMode(){if(paused){pauseFlight()}journey.draw(clock);drawFlight();wake()}
 motion.addEventListener('click',setMode);reduced.addEventListener('change',setMode);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseFlight();else wake()});
-storyUI();court(clock);resizeFlight();watch.observe(byId('coffee'));watch.observe(byId('palace'));
+journey.draw(clock);resizeFlight();watch.observe(byId('coffee'));watch.observe(byId('station'));
 
 document.querySelectorAll('.article canvas').forEach((c,i)=>{
  const {box,disk,line,star}=studio(c);
