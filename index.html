@@ -1776,19 +1776,26 @@ function illustrate(t){
  const clothes=['#218887','#c25258','#9b5592','#436aa2','#ce7b3d','#5b916c'];
  function person(x,y,f,c,role='guest',k=0){
  const me=role==='me',partner=role==='partner',old=m>10,teen=m<3,formal=m===9,main=me||partner,bride=formal&&f&&main;
- const scale=main?(teen?.94:m<5?1.07:1.15):.84;
- g.save();g.translate(x,y);g.scale(scale,scale);
- let Y=Math.round(Math.sin(t/480+k)),hair=old?(k%2?'#a09193':'#ded2bf'):['#402739','#693742','#35273d','#ae6339','#412637','#763636'][k%6],skin=['#ffd19a','#e99e77','#99553e','#ffc493','#c47b4b','#f7b37e'][k%6];
- const a=(color,X,y,w=1,h=1)=>b(color,X,Y+y,w,h);
- b('#23172c66',-14,-1,29,3);
+ const scale=main?(teen ? 0.94 : m<5 ? 1.07 : 1.15):0.84;
+ const Y=Math.round(Math.sin(t/480+k)),hair=old?(k%2?'#a09193':'#ded2bf'):['#402739','#693742','#35273d','#ae6339','#412637','#763636'][k%6],skin=['#ffd19a','#e99e77','#99553e','#ffc493','#c47b4b','#f7b37e'][k%6];
+ // Snap both edges before painting. Move the whole sprite by full pixels
+ // so breathing never changes the size of a face or a one-pixel detail.
+ const snap=v=>Math.sign(v)*Math.round(Math.abs(v)*scale);
+ const rect=(color,X,V,w=1,h=1,lift=0)=>{
+  const left=snap(X),top=snap(V);
+  b(color,x+left,y+top+lift,Math.max(1,snap(X+w)-left),Math.max(1,snap(V+h)-top))
+ };
+ const a=(color,X,V,w,h)=>rect(color,X,V,w,h,Y);
+ const circle=(color,X,V,r)=>d(color,x+snap(X),y+snap(V)+Y,snap(r));
+ rect('#23172c66',-14,-1,29,3);
  const hoodie=teen||m===3||m===6;
  if(formal&&main)c=bride?'#fff3d9':'#272a47';
  if(m===5&&me)c='#334465';
  if(old&&me)c=path[5]?'#c86243':'#347d76';
  for(let j of [-1,1]){
  let X=j===1?1:-8;
- b(edge,X,-15,7,15);b(hoodie?'#42628a':'#48435c',X+1,-14,5,10+Y);
- b(edge,X+(j===-1?-1:0),-4,8,4);b('#fff2ce',X,-3,6,2)
+ rect(edge,X,-15,7,15);rect(hoodie?'#42628a':'#48435c',X+1,-14,5,10+Y);
+ rect(edge,X+(j===-1?-1:0),-4,8,4);rect('#fff2ce',X,-3,6,2)
  }
  if(teen||m===3){a(edge,-14,-23,8,13);a('#c9533d',-13,-22,6,11)}
  a(edge,-10,-26,20,16);a(c,-9,-25,18,14);
@@ -1808,8 +1815,8 @@ function illustrate(t){
  if(formal){a('#211727',-4,-24,9,3);a('#ffa085',5,-22,3,3)}
  else{a('#4ec6d4',-6,-24,2,7);a('#fff0cd',-8,-18,6,6);a('#327389',-7,-17,4,2)}
  }
- if(bride){for(let i=0;i<22;i++)a('#fff5df',-8-i*.27,-24+i,16+i*.54);a('#ffb898',-10,-17,20,2);d('#568462',-7,Y-14,5);d('#ff9896',-5,Y-15,3);d(cream,-10,Y-15,3)}
- if(f){a(edge,-12,-40,24,15);a(hair,-11,-39,22,13);if(!old){d(edge,10,Y-43,5);d(hair,10,Y-43,4)}}
+ if(bride){for(let i=0;i<22;i++)a('#fff5df',-8-i*.27,-24+i,16+i*.54);a('#ffb898',-10,-17,20,2);circle('#568462',-7,-14,5);circle('#ff9896',-5,-15,3);circle(cream,-10,-15,3)}
+ if(f){a(edge,-12,-40,24,15);a(hair,-11,-39,22,13);if(!old){circle(edge,10,-43,5);circle(hair,10,-43,4)}}
  a(edge,-11,-41,22,14);a(edge,-8,-45,16,20);a(hair,-10,-40,20,12);a(hair,-7,-44,14,7);
  a(skin,-9,-37,18,9);a(skin,-7,-28,14,3);a(hair,-9,-39,7,6);a(hair,-3,-39,7,4);a(hair,7,-39,3,7);
  a('#ffffff45',-6,-42,8,1);
@@ -1820,7 +1827,6 @@ function illustrate(t){
  if(m===3&&me){a('#fff0d2',3,-23,5,2);a('#fff0d2',3,-21,2,3);a('#fff0d2',3,-18,5,2)}
  if(bride){a('#fff7de',-10,-45,20,3);a('#fff7debb',9,-43,4,23);a('#ff887a',-8,-44,4,4)}
  if(m===6&&me){a(edge,-7,-20,17,10);a('#909db5',-6,-19,15,9);a('#f8edde',0,-16,3,3)}
- g.restore()
  }
  const pair=[2,6,9,11,12].includes(m)&&!path[4];
  if([0,3,4,5,7,9,10,11].includes(m)){
