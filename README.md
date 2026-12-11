@@ -24,7 +24,7 @@ The portrait is from my original site. The campus art and avatars come from [Sti
 
 In Cold Brew Express, use the arrow keys or drag to fly through a changing café. Collect ice, dodge pipes and pick up shields. Press Space to pause. Speed keeps climbing as you travel, and one in ten gates carries a shield.
 
-[One More Lifetime](https://aidenplabs.github.io/#life) is a short story at a coastal train station. Pick a character and make six decisions. Each of the 64 routes has its own happy ending and original closing thought. The browser remembers which endings you found on this device. Both scenes respect reduced motion preferences.
+[If I Could Live Again](https://aidenplabs.github.io/#life) starts on a high school afternoon. Make six life decisions and watch the setting and characters change. Each of the 64 routes has its own ending and closing thought. The browser remembers which endings you found on this device. Both scenes respect reduced motion preferences.
 
 ## Music
 
