@@ -6,7 +6,7 @@ I study Software Systems at Simon Fraser University and am looking for a Summer 
 
 ## Work
 
-- [Still on Campus](https://aidenplabs.github.io/#campus) explores room-scoped updates, SQLite version checks, and what I learned from the first week of players.
+- [Still on Campus](https://aidenplabs.github.io/#campus) lets you switch between SFU Burnaby and UBC Vancouver in summer or winter. The dev journal covers room-scoped updates, SQLite version checks and what I learned from the first week of players.
 - [TryMyDays](https://aidenplabs.github.io/#trymydays) covers iOS playback, PostgreSQL query performance, and upload recovery.
 - [Preflight Guard](https://github.com/aidenplabs/preflight-guard) is my TypeScript scanner and [GitHub Action](https://github.com/aidenplabs/preflight-guard-action).
 - [Social Gaming Platform](https://aidenplabs.github.io/#engine) describes my C++ loader in a team project.
@@ -18,7 +18,7 @@ Open `index.html` in a browser. For local audio playback, serve the folder with 
 
 ## Credits
 
-The portrait is from my original site. The campus art and avatars come from [Still on Campus](https://still-on-campus.pages.dev/), with map data from the [City of Burnaby](https://data.burnaby.ca/pages/open-government-licence) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [TryMyDays](https://trymydays.com/) walkthrough shows Explore, the Seawall sunset run, the home feed, a preview of a day at UBC and the steps to follow. [See more on TikTok](https://www.tiktok.com/@trymydays). Newsreader, DM Sans, and Caveat are distributed under the SIL Open Font License. License notices are embedded in the HTML.
+The portrait is from my original site. The campus art and avatars come from [Still on Campus](https://stilloncampus.com/), with SFU map data from the [City of Burnaby](https://data.burnaby.ca/pages/open-government-licence) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The Vancouver campus maps use data from [UBC Campus and Community Planning](https://github.com/UBCGeodata/ubc-geospatial-opendata). The [TryMyDays](https://trymydays.com/) walkthrough shows Explore, the Seawall sunset run, the home feed, a preview of a day at UBC and the steps to follow. [See more on TikTok](https://www.tiktok.com/@trymydays). Newsreader, DM Sans, and Caveat are distributed under the SIL Open Font License. License notices are embedded in the HTML.
 
 ## Interactive scenes
 
