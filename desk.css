@@ -158,3 +158,14 @@
  #home nav{gap:6px}
  #home nav svg{width:15px}
 }
+
+/* Native cursor hotspots stay on the arrow tip and the raised finger. */
+@media (any-pointer: fine) and (forced-colors: none) {
+  html, body, dialog, dialog::backdrop {
+    cursor: url("images/desktop-arrow.svg") 2 1, default;
+  }
+  a[href], button:enabled, [role="button"], .machine label, input:is([type="checkbox"],[type="range"]), #season, #fullshot {
+    cursor: url("images/desktop-hand.svg") 8 2, pointer;
+  }
+  button:disabled, input:disabled { cursor: not-allowed }
+}
