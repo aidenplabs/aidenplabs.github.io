@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="#161614" font-family="Arial,Helvetica,sans-serif">
+<defs>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="1" dy="4" stdDeviation="2.4" flood-color="#241c0b" flood-opacity=".21"/><feDropShadow dx="7" dy="14" stdDeviation="10" flood-color="#241c0b" flood-opacity=".12"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="fold" x1="0%" x2="100%" y1="0%" y2="5%"><stop stop-color="#795d2d" stop-opacity=".07"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".46" stop-color="#000" stop-opacity=".035"/><stop offset=".48" stop-color="#fff" stop-opacity=".27"/><stop offset=".498" stop-color="#fff" stop-opacity=".08"/><stop offset=".502" stop-color="#241000" stop-opacity=".11"/><stop offset=".58" stop-color="#241000" stop-opacity="0"/><stop offset=".99" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#241000" stop-opacity=".12"/></linearGradient>
+ <pattern id="checks" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H15V15H30V30H15V15H0Z"/></pattern>
+ <pattern id="stripe" width="12" height="12" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="6" height="12"/></pattern>
+</defs>
+<style>.mono{font-family:'Courier New',monospace;font-weight:bold}.black{font-weight:900;letter-spacing:-3px}.grain{filter:url(#grain);opacity:.17;mix-blend-mode:multiply}</style>
+
+<g transform="rotate(-10 300 260)" filter="url(#shadow)">
+<path d="M75 115H517L550 148V359L517 392H75Q58 392 58 375V132Q58 115 75 115" fill="#d6fa2b" stroke="#697914" stroke-width=".6"/>
+<rect x="74" y="132" width="369" height="242" rx="8" fill="none" stroke="#151513" stroke-width="2.5"/>
+<path d="M460 115V392" stroke="#111" stroke-dasharray="3 4"/>
+<g transform="translate(523 359) rotate(-90)">
+<path d="M0 -44h1v34h-1zM3 -44h4v34h-4zM8 -44h1v34h-1zM10 -44h5v34h-5zM18 -44h4v34h-4zM24 -44h1v34h-1zM27 -44h5v34h-5zM33 -44h5v34h-5zM41 -44h1v34h-1zM43 -44h4v34h-4zM50 -44h1v34h-1zM53 -44h4v34h-4zM58 -44h4v34h-4zM64 -44h4v34h-4zM70 -44h1v34h-1zM72 -44h4v34h-4zM77 -44h1v34h-1zM81 -44h2v34h-2zM86 -44h4v34h-4zM92 -44h2v34h-2zM97 -44h1v34h-1zM101 -44h4v34h-4zM106 -44h5v34h-5zM113 -44h4v34h-4zM120 -44h1v34h-1zM122 -44h2v34h-2zM125 -44h4v34h-4zM131 -44h2v34h-2zM135 -44h5v34h-5zM141 -44h2v34h-2zM146 -44h2v34h-2zM151 -44h1v34h-1zM153 -44h2v34h-2zM156 -44h4v34h-4zM163 -44h4v34h-4zM169 -44h5v34h-5zM177 -44h5v34h-5zM184 -44h2v34h-2zM189 -44h5v34h-5z"/>
+<text class="mono" font-size="13" letter-spacing="6" y="5">PG — 0008</text></g>
+<circle cx="505" cy="165" r="21" fill="#959770"/><circle cx="505" cy="164" r="18" fill="#dad7c0" stroke="#fff"/><circle cx="505" cy="164" r="12" fill="white" stroke="#797963" stroke-width="3"/>
+<path d="M74 179H443V328H74Z"/>
+<text class="mono" x="89" y="163" font-size="18" letter-spacing="2">PREFLIGHT GUARD</text>
+<path d="M348 145H430V166H348Z" fill="url(#stripe)"/>
+<g fill="#d6fa2b">
+<path d="M104 241H139L159 199H178L172 241L204 240L216 224H225L221 250L225 276H216L204 260L172 259L178 301H159L139 259H104Q77 250 104 241Z" transform="rotate(180 159 250)"/>
+<text x="234" y="240" font-size="45" class="black">HOLD</text>
+<text x="234" y="284" font-size="45" class="black">BUILD</text>
+<path d="M404 216V259" stroke="#d6fa2b" stroke-width="13"/><circle cx="404" cy="277" r="7"/>
+</g>
+<text x="90" y="358" class="mono" font-size="17">CLIENT BUNDLE</text>
+<text x="425" y="358" text-anchor="end" font-size="17" font-weight="bold">KEY DETECTED</text>
+<rect x="64" y="119" width="480" height="268" fill="url(#fold)"/><rect x="83" y="143" width="384" height="216" class="grain"/></g>
+<path d="M486 130C541 68 549 31 499 38C458 44 462 93 481 120" stroke="#20211c" fill="none" stroke-width="4" stroke-linecap="round"/>
+</svg>

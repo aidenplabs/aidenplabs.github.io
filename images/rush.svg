@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="#161614" font-family="Arial,Helvetica,sans-serif">
+<defs>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="1" dy="4" stdDeviation="2.4" flood-color="#241c0b" flood-opacity=".21"/><feDropShadow dx="7" dy="14" stdDeviation="10" flood-color="#241c0b" flood-opacity=".12"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="fold" x1="0%" x2="100%" y1="0%" y2="5%"><stop stop-color="#795d2d" stop-opacity=".07"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".46" stop-color="#000" stop-opacity=".035"/><stop offset=".48" stop-color="#fff" stop-opacity=".27"/><stop offset=".498" stop-color="#fff" stop-opacity=".08"/><stop offset=".502" stop-color="#241000" stop-opacity=".11"/><stop offset=".58" stop-color="#241000" stop-opacity="0"/><stop offset=".99" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#241000" stop-opacity=".12"/></linearGradient>
+ <pattern id="checks" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H15V15H30V30H15V15H0Z"/></pattern>
+ <pattern id="stripe" width="12" height="12" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="6" height="12"/></pattern>
+</defs>
+<style>.mono{font-family:'Courier New',monospace;font-weight:bold}.black{font-weight:900;letter-spacing:-3px}.grain{filter:url(#grain);opacity:.17;mix-blend-mode:multiply}</style>
+<defs>
+ <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#222"/><stop offset=".4" stop-color="#fff"/><stop offset=".7" stop-color="#999"/><stop offset="1" stop-color="#111"/></linearGradient>
+ <g id="pin"><path d="M0 0Q-13 3 -6 11Q0 20 8 6L66 6Q72 3 67 0Z" fill="none" stroke="#333" stroke-width="3"/><path d="M0 -1H69" stroke="white" stroke-width="1.5"/><rect x="53" y="-7" width="22" height="15" rx="6" fill="url(#metal)" stroke="#444"/></g>
+</defs>
+<g transform="rotate(8 300 260)" filter="url(#shadow)">
+<path d="M49 97L539 96L545 260L542 418L214 414L52 418Z" fill="#ff511f" stroke="#cf3c14"/>
+<path d="M49 97H541V150H50Z" fill="#1a1917"/>
+<use href="#pin" transform="translate(69 114) rotate(-7)"/><use href="#pin" transform="translate(452 118) rotate(5)"/>
+<text x="295" y="133" fill="#fff9ed" text-anchor="middle" class="mono" font-size="22" letter-spacing="5">REACTION</text>
+<g transform="translate(19 0) skewX(-11)">
+<text x="114" y="306" font-family="Arial,Helvetica,sans-serif" font-weight="900" stroke="#161614" stroke-width="6" letter-spacing="-9" font-size="180" textLength="423" lengthAdjust="spacingAndGlyphs">RUSH</text>
+</g>
+<path fill="#ff511f" d="M49 248H256L49 255ZM49 262H368L49 268ZM49 275H298L49 282ZM49 286H180L49 293Z"/>
+<path d="M52 327H543V357H52Z" fill="url(#checks)"/>
+<text x="71" y="396" font-size="21" class="mono">TCP / MULTIPLAYER</text><path d="M326 369h2v28h-2zM330 369h5v28h-5zM336 369h5v28h-5zM342 369h1v28h-1zM346 369h5v28h-5zM353 369h5v28h-5zM359 369h5v28h-5zM366 369h4v28h-4zM373 369h5v28h-5zM379 369h2v28h-2zM384 369h4v28h-4zM390 369h5v28h-5zM398 369h2v28h-2zM401 369h1v28h-1zM405 369h1v28h-1zM408 369h4v28h-4zM413 369h4v28h-4zM420 369h5v28h-5zM427 369h4v28h-4zM433 369h5v28h-5zM441 369h5v28h-5zM448 369h5v28h-5zM456 369h5v28h-5zM463 369h2v28h-2zM468 369h5v28h-5zM475 369h4v28h-4zM482 369h5v28h-5zM489 369h4v28h-4zM496 369h2v28h-2zM501 369h5v28h-5zM509 369h4v28h-4z"/>
+<rect x="52" y="97" width="489" height="316" fill="url(#fold)"/>
+<rect x="94" y="124" width="407" height="261" class="grain"/>
+</g></svg>

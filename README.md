@@ -1,39 +1,31 @@
-# Aiden Park | Software engineering portfolio
+# Aiden Park makes software.
 
-[Visit the portfolio](https://aidenplabs.github.io/) / [GitHub profile](https://github.com/aidenplabs)
+[Portfolio](https://aidenplabs.github.io/) / [Projects](https://aidenplabs.github.io/#projects) / [About](https://aidenplabs.github.io/#about) / [GitHub](https://github.com/aidenplabs)
 
-I study Software Systems at Simon Fraser University and am looking for a Summer 2027 software engineering co-op. This site pairs product screenshots with short accounts of the engineering decisions behind them.
+I study Software Systems at Simon Fraser University. I’m looking for a **Summer 2027 software engineering co-op** in web or mobile development.
 
-## Work
+This is my portfolio, a small photo diary and a place to play a game between pages. The interface borrows from directory listings and early desktop apps. Each project opens with a short introduction. **Dev notes** goes into the decisions and measurements behind it.
 
-- [Still on Campus](https://aidenplabs.github.io/#campus) lets you switch between SFU Burnaby and UBC Vancouver in summer or winter. The dev journal covers room-scoped updates, SQLite version checks and what I learned from the first week of players.
-- [TryMyDays](https://aidenplabs.github.io/#trymydays) covers iOS playback, PostgreSQL query performance, and upload recovery.
-- [Preflight Guard](https://github.com/aidenplabs/preflight-guard) is my TypeScript scanner and [GitHub Action](https://github.com/aidenplabs/preflight-guard-action).
-- [Social Gaming Platform](https://aidenplabs.github.io/#engine) describes my C++ loader in a team project.
-- [Reaction Rush](https://aidenplabs.github.io/#rush) was built with Amraj Koonar. I wrote about fixing a server deadlock after a player disconnects. The reaction test on the page is a separate browser recreation of the timing mechanic.
+## Selected work
 
-## Running the site
+- [Still on Campus](https://stilloncampus.com/) is a multiplayer browser game I built for students and alumni at SFU and UBC. [Switch campuses and seasons](https://aidenplabs.github.io/#campus) or read about matching players when few people are online and handling simultaneous moves with SQLite and WebSockets.
+- [TryMyDays](https://aidenplabs.github.io/#trymydays) turns a vlog into a plan you can follow and film. I cut the wait to resume video on iPhone from about 1.2 seconds to 0.4 seconds.
+- [Preflight Guard](https://github.com/aidenplabs/preflight-guard) is an open-source CLI and [GitHub Action](https://github.com/aidenplabs/preflight-guard-action). [Try a release check](https://aidenplabs.github.io/#preflight) to see which findings block a build and which need review.
+- [Social Gaming Platform](https://aidenplabs.github.io/#engine) is a team project. I wrote the C++ loader that checks game scripts before a match. Try correcting a player limit and scoring in two rooms that share the same rules.
+- [Reaction Rush](https://aidenplabs.github.io/#rush) is a multiplayer reflex game I built with Amraj Koonar. I fixed a server deadlock that could freeze the game when someone left.
 
-Open `index.html` in a browser. For local audio playback, serve the folder with `python3 -m http.server 8000` and open http://localhost:8000. The chart is illustrative and does not fetch market data.
+The three interactive examples run locally in the browser. They illustrate the original projects using sample data.
+
+## Explore
+
+- **Photos** — click a photo, swipe or use the arrow keys in Projects.
+- **Music** — press Play to start the five-track mix. Select the filename to choose a track or change the volume. Music continues across internal pages.
+- **[Sidewalk](https://aidenplabs.github.io/#game)** — move with the arrow keys and press Space to strike in the direction you face. On touchscreens, hold a direction and tap Attack. Your longest run is saved in this browser.
+
+## Local preview
+
+Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/). No build step or API keys are required.
 
 ## Credits
 
-The portrait is from my original site. The campus art and avatars come from [Still on Campus](https://stilloncampus.com/), with SFU map data from the [City of Burnaby](https://data.burnaby.ca/pages/open-government-licence) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The Vancouver campus maps use data from [UBC Campus and Community Planning](https://github.com/UBCGeodata/ubc-geospatial-opendata). The [TryMyDays](https://trymydays.com/) walkthrough shows Explore, the Seawall sunset run, the home feed, a preview of a day at UBC and the steps to follow. [See more on TikTok](https://www.tiktok.com/@trymydays). Newsreader, DM Sans, and Caveat are distributed under the SIL Open Font License. License notices are embedded in the HTML.
-
-## Interactive scenes
-
-In Cold Brew Express, use the arrow keys or drag to fly through a changing café. Collect ice, dodge pipes and pick up shields. Press Space to pause. Speed keeps climbing as you travel, and one in ten gates carries a shield.
-
-[If I Could Live Again](https://aidenplabs.github.io/#life) starts on a high school afternoon. Make six life decisions and watch the setting and characters change. Each of the 64 routes has its own ending and closing thought. The browser remembers which endings you found on this device. Both scenes respect reduced motion preferences.
-
-## Music
-
-Music starts at 10% when the browser allows it, sometimes after the first interaction. Use the header to adjust or turn off playback. The five recordings loop in order.
-
-- [Trumpet Over Turntables](https://wsos.app/music/trumpet-over-turntables)
-- [Sunset Terrace Sax](https://wsos.app/music/sunset-terrace-sax)
-- [Coffee Steam Beat](https://wsos.app/music/coffee-steam-beat)
-- [Boombox Weather](https://wsos.app/music/boombox-weather)
-- [Brushes at Dusk](https://wsos.app/music/brushes-at-dusk)
-
-WebSpread OS dedicated these recordings and its arrangements to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each track file includes the MP3 data URL and source details from the [WSOS catalog](https://wsos.app/media/music/LICENSES.json).
+The portrait is from my original site. The campus art and avatars come from [Still on Campus](https://stilloncampus.com/), with SFU map data from the [City of Burnaby](https://data.burnaby.ca/pages/open-government-licence) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The Vancouver campus maps use data from [UBC Campus and Community Planning](https://github.com/UBCGeodata/ubc-geospatial-opendata). The app screenshots are from [TryMyDays](https://trymydays.com/).
