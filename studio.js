@@ -33,15 +33,21 @@ const tracks=[{"id": "P01", "title": "Glass Hours", "genre": "Dub house", "secon
  function step(n){
   pic=(pic+n+shots.length)%shots.length;
   photo.src='images/roll'+pic+'.png';photo.alt=shots[pic];
-  byId('where').textContent='0'+(pic+1)+' / '+shots[pic];
+  const format=n=>String(n).padStart(2,'0');
+  byId('where').textContent=shots[pic];
+  byId('photoCount').textContent=format(pic+1)+' / '+format(shots.length);
+  sheet.setAttribute('aria-label','Photo '+(pic+1)+' of '+shots.length+'. Next photograph');
  }
  byId('beforePic').onclick=()=>step(-1);
  byId('afterPic').onclick=()=>step(1);
  sheet.onclick=()=>step(1);
- sheet.ontouchstart=e=>down=e.touches[0];
+ sheet.ontouchstart=e=>down=e.touches.length===1?e.touches[0]:null;
+ sheet.ontouchcancel=()=>down=null;
  sheet.ontouchend=e=>{
+  if(!down)return;
   const t=e.changedTouches[0],dx=t.clientX-down.clientX;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(t.clientY-down.clientY)){e.preventDefault();step(dx<0?1:-1)}
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(t.clientY-down.clientY)){if(e.cancelable)e.preventDefault();step(dx<0?1:-1)}
+  down=null;
  };
  window.addEventListener('keydown',e=>{
   if(location.hash==='#projects'&&!document.querySelector('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key)){

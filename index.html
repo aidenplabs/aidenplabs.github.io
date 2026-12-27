@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="images/a-dot.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="images/a-dot-touch.png">
 <link rel="stylesheet" href="editorial.css">
-<link rel="stylesheet" href="desk.css?v=classic-pointer">
+<link rel="stylesheet" href="desk.css?v=roll-2">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,16 @@
 <tr><td><a href="mailto:aiden.gw.park@gmail.com" target="_blank" rel="noopener">email</a></td><td>mailto</td><td>Contact</td></tr>
 <tr><td><a href="https://github.com/aidenplabs" target="_blank" rel="noopener">GitHub</a></td><td>URL</td><td>Code</td></tr>
 </tbody></table></div>
-<figure aria-label="Photo diary"><button class="print" aria-label="Next photograph"><img id="still" src="images/roll0.png" alt=""></button><figcaption><span id="where" aria-live="polite"></span><button id="beforePic" aria-label="Previous photograph">[prev]</button><button id="afterPic" aria-label="Next photograph">[next]</button></figcaption></figure></section>
+<figure aria-label="Photo diary" aria-roledescription="carousel">
+<button class="print" aria-label="Next photograph" title="Next photo"><img id="still" src="images/roll0.png" alt="SFU Burnaby"></button>
+<figcaption>
+<span id="where" aria-live="polite">SFU Burnaby</span>
+<div class="roll-controls" role="group" aria-label="Browse photos">
+<button id="beforePic" class="key" aria-label="Previous photograph" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 10 12"><path d="M9 0v12L0 6z"/></svg>Prev</button>
+<span class="frame-number"><svg aria-hidden="true" viewBox="0 0 20 17" shape-rendering="crispEdges"><path fill="#fbfaf5" stroke="#111" d="M1 1h15v12H1zM4 4h15v12H4z"/><path fill="#77b5f6" d="M6 6h11v8H6z"/><path fill="#ffff67" d="M13 7h3v3h-3z"/><path fill="#055841" d="m6 12 3-4 5 6H6z"/><path fill="#5c9a33" d="m10 14 5-4 2 2v2z"/></svg><span id="photoCount">01 / 05</span></span>
+<button id="afterPic" class="key" aria-label="Next photograph" aria-keyshortcuts="ArrowRight">Next<svg aria-hidden="true" viewBox="0 0 10 12"><path d="M1 0v12l9-6z"/></svg></button>
+</div>
+</figcaption></figure></section>
 
 <section class="wrap" id="work">
 
@@ -308,7 +317,7 @@ document.querySelectorAll('[data-jump]').forEach(b=>{
 });
 
 </script>
-<script src="studio.js"></script>
+<script src="studio.js?v=roll-2"></script>
 <script src="desk.js"></script>
 <script src="fight.js"></script>
 </body></html>

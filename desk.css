@@ -162,10 +162,33 @@
 /* Native cursor hotspots stay on the arrow tip and the raised finger. */
 @media (any-pointer: fine) and (forced-colors: none) {
   html, body, dialog, dialog::backdrop {
-    cursor: url("images/desktop-arrow.svg") 2 1, default;
+    cursor: url("images/desktop-arrow.svg?v=2") 1 1, default;
   }
   a[href], button:enabled, [role="button"], .machine label, input:is([type="checkbox"],[type="range"]), #season, #fullshot {
-    cursor: url("images/desktop-hand.svg") 8 2, pointer;
+    cursor: url("images/desktop-hand.svg?v=2") 11 1, pointer;
   }
   button:disabled, input:disabled { cursor: not-allowed }
+}
+
+
+/* Keep the photograph unobstructed, with the transport beside its caption. */
+#projects figcaption{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding-top:9px}
+#where{min-width:0;flex:1 1 110px;text-wrap:balance}
+.roll-controls,.frame-number{display:inline-flex;align-items:center;gap:7px}
+.roll-controls{margin-left:auto}
+.roll-controls .key{padding:4px 9px;font:14px/1 Arial,sans-serif;gap:6px;min-height:29px}
+.roll-controls .key svg{width:9px;height:11px;fill:#121266}
+.roll-controls .key:hover{color:#0000bf;background:#f4f4ff}
+.frame-number{font:bold 13px/1 var(--mono);white-space:pre;gap:5px}
+.frame-number svg{width:20px;height:17px}
+@media(max-width:520px),(pointer:coarse){
+ .roll-controls .key{min-width:74px;min-height:40px}
+ #projects figcaption{row-gap:5px}
+}
+@media(max-width:540px){
+ #where{flex-basis:100%}
+ .roll-controls{width:100%;justify-content:space-between}
+}
+@media(max-height:560px) and (min-width:1001px){
+ #projects figure{top:15px;transform:translateX(-50%)}
 }
