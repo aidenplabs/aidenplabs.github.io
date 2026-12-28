@@ -162,10 +162,10 @@
 /* Native cursor hotspots stay on the arrow tip and the raised finger. */
 @media (any-pointer: fine) and (forced-colors: none) {
   html, body, dialog, dialog::backdrop {
-    cursor: url("images/desktop-arrow.svg?v=2") 1 1, default;
+    cursor: url("images/desktop-arrow.png?v=3") 1 1, default;
   }
   a[href], button:enabled, [role="button"], .machine label, input:is([type="checkbox"],[type="range"]), #season, #fullshot {
-    cursor: url("images/desktop-hand.svg?v=2") 11 1, pointer;
+    cursor: url("images/desktop-hand.png?v=3") 11 1, pointer;
   }
   button:disabled, input:disabled { cursor: not-allowed }
 }
